@@ -58,13 +58,13 @@ export default function App() {
   const [selectedCat, setSelectedCat] = useState<ToolCategory | 'all' | 'favorites'>('all');
   const [query, setQuery] = useState('');
   const [dark, setDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem('ofispak-theme');
+    const saved = localStorage.getItem('nurgul-studio-theme');
     if (saved) return saved === 'dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem('ofispak-favs');
+      const raw = localStorage.getItem('nurgul-studio-favs');
       return raw ? JSON.parse(raw) : ['pdf-merge', 'pdf-compress', 'pdf-sign'];
     } catch {
       return [];
@@ -75,11 +75,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('ofispak-theme', dark ? 'dark' : 'light');
+    localStorage.setItem('nurgul-studio-theme', dark ? 'dark' : 'light');
   }, [dark]);
 
   useEffect(() => {
-    localStorage.setItem('ofispak-favs', JSON.stringify(favorites));
+    localStorage.setItem('nurgul-studio-favs', JSON.stringify(favorites));
   }, [favorites]);
 
   // Sync URL hash for GitHub Pages friendly navigation

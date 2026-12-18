@@ -37,20 +37,16 @@
 - **ZIP Arşiv Oluştur & Aç**
 - **Ofis Metin & Veri Araçları** (Türkçe harf dönüşümü, tekrar silme, JSON biçimlendirici, Base64)
 
-## GitHub Pages ile Ücretsiz Canlıya Alma
+## Canlı Site & Güncelleme
 
-1. GitHub'da yeni bir repo oluşturun (ör. `ofispak-studio`).
-2. Bu klasörde terminali açıp projeyi gönderin:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: OfisPak Studio"
-   git branch -M main
-   git remote add origin https://github.com/KULLANICI_ADINIZ/ofispak-studio.git
-   git push -u origin main
-   ```
-3. GitHub repo ayarlarına gidin: **Settings → Pages → Build and deployment → Source: `GitHub Actions`** seçin.
-4. Yaklaşık 1 dakika içinde siteniz `https://KULLANICI_ADINIZ.github.io/ofispak-studio/` adresinde kalıcı olarak yayına girer!
+- **Canlı Site:** https://abdullah-clds.github.io/nurgul-studio/
+- **GitHub Repo:** https://github.com/abdullah-clds/nurgul-studio
+
+Yeni bir değişiklik yaptıktan sonra tek komutla canlıya alabilirsiniz:
+
+```bash
+npm run deploy
+```
 
 ## Yerel Geliştirme
 
