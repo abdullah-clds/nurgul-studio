@@ -70,26 +70,26 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
           </div>
         </div>
 
-        {/* Clean Overline matching site Inter style */}
-        <p className="elite-overline mb-2.5 text-xs font-medium tracking-[0.18em] text-amber-200/75 uppercase">
+        {/* Clean Overline in crisp white */}
+        <p className="elite-overline mb-2.5 text-xs font-medium tracking-[0.18em] text-white/75 uppercase">
           Kişisel Stüdyo
         </p>
 
-        {/* Main Brand Title matching site Plus Jakarta Sans tight Apple tracking */}
-        <h1 className="elite-title font-display bg-gradient-to-b from-white via-stone-100 to-amber-200/90 bg-clip-text text-4xl font-extrabold tracking-[-0.035em] text-transparent sm:text-6xl">
+        {/* Main Brand Title in pure white */}
+        <h1 className="elite-title font-display text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-6xl">
           Nurgül Studio
         </h1>
 
-        {/* Slow Expanding Champagne Hairline */}
+        {/* Slow Expanding White Hairline */}
         <div
-          className={`mt-6 h-px bg-gradient-to-r from-transparent via-amber-200/50 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`mt-6 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === 'enter' ? 'w-0 opacity-0' : 'w-44 opacity-100 sm:w-56'
           }`}
         />
 
-        {/* Refined Welcome Line in exact site display voice */}
+        {/* Refined Welcome Line in pure white */}
         <p
-          className={`mt-5 font-display text-base font-semibold tracking-[-0.02em] text-stone-200/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-xl ${
+          className={`mt-5 font-display text-base font-semibold tracking-[-0.02em] text-white transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-xl ${
             phase === 'enter'
               ? 'translate-y-3 opacity-0 blur-[3px]'
               : 'translate-y-0 opacity-100 blur-0'
@@ -99,7 +99,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         </p>
 
         <p
-          className={`mt-2.5 text-xs font-medium tracking-[0.06em] text-stone-400 transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`mt-2.5 text-xs font-medium tracking-[0.06em] text-white/65 transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === 'enter' ? 'opacity-0' : 'opacity-100'
           }`}
         >
