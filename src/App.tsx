@@ -342,7 +342,7 @@ export default function App() {
                 Spotlight Arama...
               </span>
               <kbd className="rounded-md border border-slate-900/10 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-600 shadow-2xs dark:border-white/15 dark:bg-white/10 dark:text-slate-300">
-                ⌘K
+                Ctrl+K
               </kbd>
             </button>
 
@@ -595,7 +595,7 @@ export default function App() {
                           onClick={() => setSpotlightOpen(true)}
                           className="text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                         >
-                          Spotlight ⌘K
+                          Spotlight Ctrl+K
                         </button>
                       </div>
                       <div className="space-y-2">
