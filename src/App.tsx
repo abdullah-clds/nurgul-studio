@@ -302,12 +302,100 @@ export default function App() {
               ))}
             </div>
 
-            {/* Tool Cards Grid */}
+            {/* Tool Cards Grid (Grouped by section when viewing All with no search) */}
             {filteredTools.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-sm font-medium text-slate-500">
                   &ldquo;{query}&rdquo; ile eşleşen araç bulunamadı.
                 </p>
+              </div>
+            ) : selectedCat === 'all' && !query.trim() ? (
+              <div className="space-y-10">
+                {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
+                  const catTools = TOOLS.filter((t) => t.category === cat.id);
+                  const isImageSection = cat.id === 'image';
+                  return (
+                    <section
+                      key={cat.id}
+                      className={
+                        isImageSection
+                          ? 'rounded-3xl border border-purple-200/80 bg-purple-50/40 p-5 dark:border-purple-500/20 dark:bg-purple-950/15 sm:p-6'
+                          : ''
+                      }
+                    >
+                      <div className="mb-4 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <h2 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                            {cat.label}
+                          </h2>
+                          <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {catTools.length}
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => setSelectedCat(cat.id as ToolCategory)}
+                          className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                        >
+                          Sadece bunları gör →
+                        </button>
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {catTools.map((tool) => {
+                          const style = CATEGORY_STYLES[tool.category];
+                          const isFav = favorites.includes(tool.id);
+
+                          return (
+                            <div
+                              key={tool.id}
+                              onClick={() => openTool(tool.id)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => e.key === 'Enter' && openTool(tool.id)}
+                              className={`group relative flex cursor-pointer flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90 ${style.borderHover}`}
+                            >
+                              <div className="mb-3.5 flex items-start justify-between gap-2">
+                                <div
+                                  className={`flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${style.iconBg}`}
+                                >
+                                  <ToolIcon name={tool.icon} className="h-5 w-5" />
+                                </div>
+
+                                <div className="flex items-center gap-1.5">
+                                  {tool.badge && (
+                                    <span
+                                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${style.badge}`}
+                                    >
+                                      {tool.badge}
+                                    </span>
+                                  )}
+                                  <button
+                                    onClick={(e) => toggleFavorite(e, tool.id)}
+                                    title={isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}
+                                    className={`rounded-lg p-1 transition ${
+                                      isFav
+                                        ? 'text-amber-500'
+                                        : 'text-slate-300 opacity-0 group-hover:opacity-100 hover:text-amber-400 dark:text-slate-600'
+                                    }`}
+                                  >
+                                    <Star className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} />
+                                  </button>
+                                </div>
+                              </div>
+
+                              <h3 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                                {tool.title}
+                              </h3>
+                              <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                                {tool.description}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

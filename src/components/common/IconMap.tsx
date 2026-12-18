@@ -26,6 +26,10 @@ import {
   QrCode,
   FolderArchive,
   Wand2,
+  Gauge,
+  Maximize2,
+  Eraser,
+  LayoutPanelLeft,
   File,
 } from 'lucide-react';
 
@@ -56,6 +60,10 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   QrCode,
   FolderArchive,
   Wand2,
+  Gauge,
+  Maximize2,
+  Eraser,
+  LayoutPanelLeft,
 };
 
 export const ToolIcon: React.FC<{ name: string; className?: string }> = ({

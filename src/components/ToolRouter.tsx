@@ -33,6 +33,10 @@ import { MarkdownPdfTool } from './tools/office/MarkdownPdfTool';
 // Image
 import { ImageConverterTool } from './tools/image/ImageConverterTool';
 import { ImageEditorTool } from './tools/image/ImageEditorTool';
+import { ImageTargetCompressTool } from './tools/image/ImageTargetCompressTool';
+import { ImageResizeTool } from './tools/image/ImageResizeTool';
+import { ImageBgRemoveTool } from './tools/image/ImageBgRemoveTool';
+import { ImageMergeTool } from './tools/image/ImageMergeTool';
 
 // Utilities
 import { OcrTool } from './tools/utilities/OcrTool';
@@ -62,6 +66,10 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'excel-converter': ExcelConverterTool,
   'markdown-pdf': MarkdownPdfTool,
   'image-converter': ImageConverterTool,
+  'image-target-compress': ImageTargetCompressTool,
+  'image-resize': ImageResizeTool,
+  'image-bg-remove': ImageBgRemoveTool,
+  'image-merge': ImageMergeTool,
   'image-editor': ImageEditorTool,
   'ocr-tool': OcrTool,
   'qr-generator': QrGeneratorTool,
