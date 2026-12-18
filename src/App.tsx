@@ -12,6 +12,12 @@ import {
   ChevronRight,
   Sparkles,
   ArrowUpRight,
+  Layers,
+  Shield,
+  RefreshCw,
+  FileSpreadsheet,
+  Image as ImageIcon,
+  ScanText,
 } from 'lucide-react';
 import { CATEGORIES, TOOLS, ToolCategory, ToolDefinition } from './types/tools';
 import { ToolIcon } from './components/common/IconMap';
@@ -22,37 +28,48 @@ import { ScrollReveal } from './components/common/ScrollReveal';
 
 const CATEGORY_STYLES: Record<
   ToolCategory,
-  { squircle: string; badge: string; dot: string }
+  {
+    squircle: string;
+    badge: string;
+    softIcon: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }
 > = {
   'pdf-edit': {
     squircle: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white',
     badge: 'bg-rose-500/12 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300',
-    dot: 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)]',
+    softIcon: 'bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300',
+    icon: Layers,
   },
   'pdf-security': {
-    squircle: 'bg-gradient-to-br from-amber-400 to-orange-500 text-white',
+    squircle: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white',
     badge: 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
-    dot: 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.65)]',
+    softIcon: 'bg-amber-500/14 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300',
+    icon: Shield,
   },
   'pdf-convert': {
     squircle: 'bg-gradient-to-br from-sky-500 to-blue-600 text-white',
     badge: 'bg-blue-500/12 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300',
-    dot: 'bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.65)]',
+    softIcon: 'bg-sky-500/14 text-sky-600 dark:bg-sky-500/20 dark:text-sky-300',
+    icon: RefreshCw,
   },
   office: {
-    squircle: 'bg-gradient-to-br from-emerald-400 to-teal-600 text-white',
+    squircle: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white',
     badge: 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300',
-    dot: 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]',
+    softIcon: 'bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300',
+    icon: FileSpreadsheet,
   },
   image: {
     squircle: 'bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white',
     badge: 'bg-purple-500/12 text-purple-700 dark:bg-purple-400/15 dark:text-purple-300',
-    dot: 'bg-fuchsia-500 shadow-[0_0_8px_rgba(217,70,239,0.65)]',
+    softIcon: 'bg-fuchsia-500/14 text-fuchsia-600 dark:bg-fuchsia-500/20 dark:text-fuchsia-300',
+    icon: ImageIcon,
   },
   utilities: {
-    squircle: 'bg-gradient-to-br from-cyan-400 to-indigo-500 text-white',
+    squircle: 'bg-gradient-to-br from-cyan-500 to-indigo-600 text-white',
     badge: 'bg-cyan-500/12 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-300',
-    dot: 'bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.65)]',
+    softIcon: 'bg-cyan-500/14 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-300',
+    icon: ScanText,
   },
 };
 
@@ -371,83 +388,116 @@ export default function App() {
       {/* Main Workspace with Floating Glass Sidebar + Content */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-6 px-3 py-6 sm:px-5 lg:px-7">
         {/* Desktop Floating Glass Sidebar Rail (macOS / visionOS style) */}
-        <aside className="hidden w-[256px] shrink-0 lg:block">
+        <aside className="hidden w-[276px] shrink-0 lg:block">
           <div className="apple-sidebar sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col overflow-y-auto rounded-[28px] p-4">
             {/* Quick Views */}
-            <div className="mb-4 space-y-1">
-              <p className="px-3 pb-1 text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase dark:text-slate-500">
+            <div className="mb-4 space-y-1.5">
+              <p className="px-3 pb-1 text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase dark:text-slate-500">
                 Stüdyo
               </p>
-              <button
-                onClick={() => selectCategory('all')}
-                className={`flex w-full items-center justify-between rounded-[14px] px-3 py-2 text-xs font-semibold transition-all ${
-                  !activeToolId && selectedCat === 'all'
-                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-950'
-                    : 'text-slate-700 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <LayoutGrid className="h-4 w-4" />
-                  Tüm Araçlar
-                </span>
-                <span className="text-[11px] opacity-70">{TOOLS.length}</span>
-              </button>
 
-              <button
-                onClick={() => selectCategory('favorites')}
-                className={`flex w-full items-center justify-between rounded-[14px] px-3 py-2 text-xs font-semibold transition-all ${
-                  !activeToolId && selectedCat === 'favorites'
-                    ? 'bg-amber-500 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Star className="h-4 w-4" />
-                  Favorilerim
-                </span>
-                <span className="text-[11px] opacity-75">{favorites.length}</span>
-              </button>
-
-              <button
-                onClick={() => selectCategory('recent')}
-                className={`flex w-full items-center justify-between rounded-[14px] px-3 py-2 text-xs font-semibold transition-all ${
-                  !activeToolId && selectedCat === 'recent'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Clock className="h-4 w-4" />
-                  Son Kullanılanlar
-                </span>
-                <span className="text-[11px] opacity-75">{recentIds.length}</span>
-              </button>
+              {[
+                {
+                  id: 'all' as ViewFilter,
+                  label: 'Tüm Araçlar',
+                  count: TOOLS.length,
+                  Icon: LayoutGrid,
+                  activeIcon: 'bg-white/20 text-white',
+                  idleIcon: 'bg-indigo-500/12 text-indigo-600 dark:bg-indigo-400/18 dark:text-indigo-300',
+                },
+                {
+                  id: 'favorites' as ViewFilter,
+                  label: 'Favorilerim',
+                  count: favorites.length,
+                  Icon: Star,
+                  activeIcon: 'bg-amber-400/25 text-amber-300',
+                  idleIcon: 'bg-amber-500/12 text-amber-600 dark:bg-amber-400/18 dark:text-amber-300',
+                },
+                {
+                  id: 'recent' as ViewFilter,
+                  label: 'Son Kullanılanlar',
+                  count: recentIds.length,
+                  Icon: Clock,
+                  activeIcon: 'bg-sky-400/25 text-sky-300',
+                  idleIcon: 'bg-sky-500/12 text-sky-600 dark:bg-sky-400/18 dark:text-sky-300',
+                },
+              ].map((item) => {
+                const isActive = !activeToolId && selectedCat === item.id;
+                const IconComp = item.Icon;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => selectCategory(item.id)}
+                    className={`apple-nav-item group flex w-full items-center justify-between rounded-[16px] px-3 py-2.5 text-[14px] font-semibold tracking-[-0.01em] ${
+                      isActive
+                        ? 'apple-nav-item-active'
+                        : 'text-slate-700 hover:bg-white/65 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] transition-transform duration-300 group-hover:scale-110 ${
+                          isActive ? item.activeIcon : item.idleIcon
+                        }`}
+                      >
+                        <IconComp className="h-4 w-4" />
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
+                        isActive
+                          ? 'bg-white/18 text-white'
+                          : 'bg-slate-900/6 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Categories */}
-            <div className="mb-5 space-y-1 border-t border-slate-900/8 pt-4 dark:border-white/10">
-              <p className="px-3 pb-1 text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase dark:text-slate-500">
+            {/* Categories with Crisp Icons */}
+            <div className="mb-5 space-y-1.5 border-t border-slate-900/8 pt-4 dark:border-white/10">
+              <p className="px-3 pb-1 text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase dark:text-slate-500">
                 Kategoriler
               </p>
               {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
                 const count = TOOLS.filter((t) => t.category === cat.id).length;
                 const isActive = !activeToolId && selectedCat === cat.id;
-                const dotClass = CATEGORY_STYLES[cat.id as ToolCategory].dot;
+                const catStyle = CATEGORY_STYLES[cat.id as ToolCategory];
+                const CatIcon = catStyle.icon;
+
                 return (
                   <button
                     key={cat.id}
                     onClick={() => selectCategory(cat.id as ToolCategory)}
-                    className={`flex w-full items-center justify-between rounded-[14px] px-3 py-2 text-xs font-semibold transition-all ${
+                    className={`apple-nav-item group flex w-full items-center justify-between rounded-[16px] px-3 py-2.5 text-[14px] font-semibold tracking-[-0.01em] ${
                       isActive
-                        ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-950'
-                        : 'text-slate-700 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
+                        ? 'apple-nav-item-active'
+                        : 'text-slate-700 hover:bg-white/65 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-white/[0.08] dark:hover:text-white'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5 truncate">
-                      <span className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`} />
+                    <span className="flex items-center gap-3 truncate">
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] transition-transform duration-300 group-hover:scale-110 ${
+                          isActive ? `${catStyle.squircle} shadow-sm` : catStyle.softIcon
+                        }`}
+                      >
+                        <CatIcon className="h-4 w-4" />
+                      </span>
                       <span className="truncate">{cat.label}</span>
                     </span>
-                    <span className="text-[11px] opacity-65">{count}</span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
+                        isActive
+                          ? 'bg-white/18 text-white'
+                          : 'bg-slate-900/6 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
@@ -459,7 +509,7 @@ export default function App() {
                 <ShieldCheck className="h-4 w-4 text-emerald-500" />
                 Tam Gizlilik Modu
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                 Tüm PDF ve görsel işlemleri yalnızca tarayıcında çalışır. Buluta 0 KB veri gider.
               </p>
             </div>
@@ -619,13 +669,14 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Tool Sections with Scroll Animations */}
+              {/* Tool Sections with Scroll & Category-Switch Animations */}
               {selectedCat === 'all' ? (
-                <div className="space-y-10">
+                <div key="view-all" className="animate-view-enter space-y-10">
                   {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
                     const catTools = TOOLS.filter((t) => t.category === cat.id);
                     const isImageSection = cat.id === 'image';
-                    const dotClass = CATEGORY_STYLES[cat.id as ToolCategory].dot;
+                    const catStyle = CATEGORY_STYLES[cat.id as ToolCategory];
+                    const CatIcon = catStyle.icon;
 
                     return (
                       <ScrollReveal key={cat.id}>
@@ -637,12 +688,16 @@ export default function App() {
                           }
                         >
                           <div className="mb-4 flex items-center justify-between px-1">
-                            <div className="flex items-center gap-2.5">
-                              <span className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
+                            <div className="flex items-center gap-3">
+                              <span
+                                className={`apple-squircle flex h-8 w-8 items-center justify-center rounded-[10px] ${catStyle.squircle}`}
+                              >
+                                <CatIcon className="h-4 w-4" />
+                              </span>
                               <h2 className="text-lg font-bold tracking-[-0.025em] text-slate-900 dark:text-white sm:text-xl">
                                 {cat.label}
                               </h2>
-                              <span className="apple-pill-bar rounded-full px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:text-slate-300">
+                              <span className="apple-pill-bar rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300">
                                 {catTools.length}
                               </span>
                             </div>
@@ -663,7 +718,7 @@ export default function App() {
                   })}
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div key={`view-${selectedCat}`} className="animate-view-enter space-y-5">
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-lg font-bold tracking-[-0.025em] text-slate-900 dark:text-white sm:text-xl">
                       {selectedCat === 'favorites'

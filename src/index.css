@@ -4,10 +4,15 @@
 
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
   }
 
   ::-webkit-scrollbar {
@@ -30,26 +35,26 @@
    APPLE LIQUID GLASS DESIGN SYSTEM
    ========================================================= */
 
-/* Pearlescent macOS ambient mesh wallpaper */
+/* Pearlescent Apple Ceramic Silk (Light) & Midnight Sapphire-Velvet (Dark) */
 .apple-wallpaper {
-  background-color: #eef2f9;
+  background-color: #f3f5fb;
   background-image:
-    radial-gradient(at 12% 8%, rgba(251, 182, 206, 0.45) 0px, transparent 48%),
-    radial-gradient(at 88% 10%, rgba(165, 180, 252, 0.50) 0px, transparent 50%),
-    radial-gradient(at 52% 42%, rgba(186, 230, 253, 0.42) 0px, transparent 52%),
-    radial-gradient(at 16% 85%, rgba(221, 214, 254, 0.46) 0px, transparent 50%),
-    radial-gradient(at 86% 82%, rgba(254, 215, 170, 0.32) 0px, transparent 48%);
+    radial-gradient(at 8% 6%, rgba(251, 182, 206, 0.42) 0px, transparent 46%),
+    radial-gradient(at 92% 8%, rgba(165, 180, 252, 0.48) 0px, transparent 48%),
+    radial-gradient(at 48% 44%, rgba(196, 226, 255, 0.36) 0px, transparent 52%),
+    radial-gradient(at 14% 88%, rgba(233, 213, 255, 0.42) 0px, transparent 48%),
+    radial-gradient(at 88% 86%, rgba(253, 230, 198, 0.34) 0px, transparent 46%);
   background-attachment: fixed;
 }
 
 .dark .apple-wallpaper {
-  background-color: #070a12;
+  background-color: #060913;
   background-image:
-    radial-gradient(at 14% 10%, rgba(244, 63, 94, 0.17) 0px, transparent 46%),
-    radial-gradient(at 86% 12%, rgba(99, 102, 241, 0.24) 0px, transparent 48%),
-    radial-gradient(at 50% 48%, rgba(14, 165, 233, 0.13) 0px, transparent 52%),
-    radial-gradient(at 18% 88%, rgba(168, 85, 247, 0.17) 0px, transparent 48%),
-    radial-gradient(at 85% 84%, rgba(56, 189, 248, 0.12) 0px, transparent 46%);
+    radial-gradient(at 12% 8%, rgba(225, 29, 72, 0.16) 0px, transparent 44%),
+    radial-gradient(at 88% 10%, rgba(79, 70, 229, 0.24) 0px, transparent 48%),
+    radial-gradient(at 50% 48%, rgba(2, 132, 199, 0.12) 0px, transparent 52%),
+    radial-gradient(at 16% 88%, rgba(147, 51, 234, 0.16) 0px, transparent 46%),
+    radial-gradient(at 86% 86%, rgba(14, 165, 233, 0.10) 0px, transparent 44%);
   background-attachment: fixed;
 }
 
@@ -207,6 +212,51 @@
 
 .animate-float-slow {
   animation: floatSlow 14s ease-in-out infinite;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth Sidebar Navigation Item */
+.apple-nav-item {
+  position: relative;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    box-shadow 0.26s ease,
+    color 0.2s ease;
+}
+
+.apple-nav-item:hover {
+  transform: translateX(3px);
+}
+
+.apple-nav-item-active {
+  background: rgba(15, 23, 42, 0.90);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dark .apple-nav-item-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow:
+    0 10px 26px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 /* Segmented Glass Pill Container */
