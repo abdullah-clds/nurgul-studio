@@ -40,11 +40,11 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         setIsDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`group relative cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-200 ${
+      className={`group relative cursor-pointer rounded-[22px] border border-dashed transition-all duration-300 ${
         isDragging
-          ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 scale-[1.01]'
-          : 'border-slate-300 bg-white/80 hover:border-indigo-400 hover:bg-indigo-50/30 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-indigo-500/70 dark:hover:bg-slate-900'
-      } ${compact ? 'p-5' : 'p-10 sm:p-12'} text-center`}
+          ? 'scale-[1.01] border-indigo-500 bg-indigo-500/10 shadow-lg shadow-indigo-500/15'
+          : 'border-slate-300/90 bg-white/45 hover:border-indigo-400 hover:bg-white/75 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-indigo-400/60 dark:hover:bg-white/[0.06]'
+      } ${compact ? 'p-5' : 'p-10 sm:p-12'} text-center backdrop-blur-md`}
     >
       <input
         ref={inputRef}
@@ -60,17 +60,21 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 
       <div className="flex flex-col items-center justify-center gap-3">
         <div
-          className={`flex items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${
+          className={`apple-squircle flex items-center justify-center rounded-[18px] transition-transform duration-300 group-hover:scale-105 ${
             isDragging
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30'
-              : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400'
+              ? 'bg-gradient-to-br from-indigo-500 to-blue-600 text-white'
+              : 'bg-gradient-to-br from-slate-900 to-slate-700 text-white dark:from-indigo-500 dark:to-violet-600'
           } ${compact ? 'h-11 w-11' : 'h-14 w-14'}`}
         >
           <Upload className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
         </div>
 
         <div>
-          <p className={`font-semibold text-slate-800 dark:text-slate-100 ${compact ? 'text-sm' : 'text-base sm:text-lg'}`}>
+          <p
+            className={`font-semibold tracking-[-0.015em] text-slate-900 dark:text-white ${
+              compact ? 'text-sm' : 'text-base sm:text-lg'
+            }`}
+          >
             {title}
           </p>
           <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -79,7 +83,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         </div>
 
         {!compact && (
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <ShieldCheck className="h-3.5 w-3.5" />
             Dosyalar sunucuya yüklenmez — %100 cihazınızda işlenir
           </div>
