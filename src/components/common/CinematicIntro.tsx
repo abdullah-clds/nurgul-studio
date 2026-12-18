@@ -5,50 +5,28 @@ interface CinematicIntroProps {
   onComplete: () => void;
 }
 
-const FLIP_FRAMES = [
-  { tag: 'PDF STÜDYO', sub: 'BİRLEŞTİR • BÖL • SIKIŞTIR', accent: 'from-rose-600/85 to-red-900/90' },
-  { tag: 'İMZA & KAŞE', sub: 'KVKK KARARTMA • ŞİFRELE', accent: 'from-amber-600/85 to-rose-900/90' },
-  { tag: 'GÖRSEL STÜDYO', sub: 'VESİKALIK • ŞEFFAF PNG • KB', accent: 'from-fuchsia-600/85 to-purple-950/90' },
-  { tag: 'OFİS PAKETİ', sub: 'WORD • EXCEL • POWERPOINT', accent: 'from-indigo-600/85 to-slate-950/90' },
-  { tag: 'YAPAY ZEKA OCR', sub: 'TÜRKÇE METİN OKUMA', accent: 'from-cyan-600/85 to-indigo-950/90' },
-  { tag: '30 ARAÇ', sub: '%100 CİHAZ İÇİ • SINIRSIZ', accent: 'from-rose-600/90 to-indigo-950/95' },
-];
-
+/**
+ * Slow, elite luxury-cinema entrance intro in Obsidian, Pearl & Champagne Gold.
+ */
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
-  const [phase, setPhase] = useState<'flip' | 'reveal' | 'exit'>('flip');
-  const [frameIdx, setFrameIdx] = useState(0);
+  const [phase, setPhase] = useState<'enter' | 'welcome' | 'exit'>('enter');
 
   useEffect(() => {
-    // Rapid Marvel-style page flip cadence
-    const flipInterval = window.setInterval(() => {
-      setFrameIdx((prev) => (prev + 1) % FLIP_FRAMES.length);
-    }, 155);
-
-    const tReveal = window.setTimeout(() => {
-      window.clearInterval(flipInterval);
-      setPhase('reveal');
-    }, 1050);
-
-    const tExit = window.setTimeout(() => {
-      setPhase('exit');
-    }, 3150);
-
-    const tDone = window.setTimeout(() => {
-      onComplete();
-    }, 3850);
+    const tWelcome = window.setTimeout(() => setPhase('welcome'), 1250);
+    const tExit = window.setTimeout(() => setPhase('exit'), 4100);
+    const tDone = window.setTimeout(() => onComplete(), 5250);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         setPhase('exit');
-        window.setTimeout(onComplete, 350);
+        window.setTimeout(onComplete, 550);
       }
     };
     window.addEventListener('keydown', onKey);
 
     return () => {
-      window.clearInterval(flipInterval);
-      window.clearTimeout(tReveal);
+      window.clearTimeout(tWelcome);
       window.clearTimeout(tExit);
       window.clearTimeout(tDone);
       window.removeEventListener('keydown', onKey);
@@ -57,107 +35,84 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
 
   const handleSkip = () => {
     setPhase('exit');
-    window.setTimeout(onComplete, 320);
+    window.setTimeout(onComplete, 500);
   };
-
-  const activeFrame = FLIP_FRAMES[frameIdx];
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#05060b] select-none ${
-        phase === 'exit' ? 'cinema-warp-exit' : ''
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#07080c] select-none transition-all duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        phase === 'exit'
+          ? 'scale-[1.06] opacity-0 blur-md pointer-events-none'
+          : 'scale-100 opacity-100 blur-0'
       }`}
     >
-      {/* Dramatic Crimson-to-Indigo Hollywood Vignette Backdrop */}
+      {/* Ultra-soft Champagne Pearl & Midnight Aura */}
       <div
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
-          phase === 'flip' ? 'opacity-100' : 'opacity-90'
-        }`}
+        className="elite-aura pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(225,29,72,0.34) 0%, rgba(79,70,229,0.22) 38%, rgba(5,6,11,0.98) 78%)',
+            'radial-gradient(ellipse 65% 50% at 50% 46%, rgba(232, 213, 183, 0.13) 0%, rgba(148, 163, 184, 0.06) 42%, rgba(7, 8, 12, 0.98) 78%)',
         }}
       />
 
-      {/* Subtle Cinema Film Grain Lines */}
-      <div className="cinema-scanlines pointer-events-none absolute inset-0 opacity-20" />
+      {/* Delicate Top & Bottom Architectural Hairlines */}
+      <div className="pointer-events-none absolute top-[8vh] left-1/2 h-px w-[min(82vw,680px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-200/20 to-transparent" />
+      <div className="pointer-events-none absolute bottom-[8vh] left-1/2 h-px w-[min(82vw,680px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-200/20 to-transparent" />
 
-      {/* Top & Bottom Hollywood Widescreen Letterbox Bars */}
-      <div
-        className={`pointer-events-none absolute top-0 left-0 right-0 z-30 h-[9vh] bg-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          phase === 'exit' ? '-translate-y-full' : 'translate-y-0'
-        }`}
-      />
-      <div
-        className={`pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-[9vh] bg-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          phase === 'exit' ? 'translate-y-full' : 'translate-y-0'
-        }`}
-      />
-
-      {/* PHASE 1: Marvel-style Rapid Flipping Studio Panels */}
-      {phase === 'flip' && (
-        <div className="cinema-flip-stage relative z-10 flex items-center justify-center px-6">
-          <div
-            key={frameIdx}
-            className={`cinema-page-flip flex h-56 w-[min(88vw,560px)] flex-col items-center justify-center rounded-2xl border border-white/25 bg-gradient-to-br ${activeFrame.accent} px-8 text-center shadow-[0_0_90px_rgba(225,29,72,0.45)] backdrop-blur-md sm:h-64`}
-          >
-            <span className="text-[11px] font-bold tracking-[0.42em] text-rose-200/90 uppercase">
-              NURGÜL STUDIO PRESENTS
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[0.12em] text-white sm:text-5xl">
-              {activeFrame.tag}
-            </h2>
-            <p className="mt-2 text-xs font-semibold tracking-[0.28em] text-white/80 uppercase">
-              {activeFrame.sub}
-            </p>
+      {/* Center Stage */}
+      <div className="relative z-10 flex flex-col items-center px-6 text-center">
+        {/* Emblem emerging slowly from soft focus */}
+        <div className="elite-emblem-reveal mb-8">
+          <div className="rounded-[22px] p-[1px] bg-gradient-to-b from-amber-100/40 via-white/15 to-transparent shadow-[0_24px_80px_rgba(232,213,183,0.18)]">
+            <div className="rounded-[21px] bg-[#0c0e14]/90 p-3 backdrop-blur-xl">
+              <NurgulLogo size={58} />
+            </div>
           </div>
         </div>
-      )}
 
-      {/* PHASE 2 & 3: Grand Hollywood Camera Pull-Back Title Reveal */}
-      {phase !== 'flip' && (
-        <div className="cinema-title-pullback relative z-20 flex flex-col items-center px-6 text-center">
-          {/* Anamorphic Horizontal Lens Flare */}
-          <div className="cinema-lens-flare pointer-events-none absolute top-1/2 left-1/2 h-[2px] w-[110vw] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-rose-300 to-transparent opacity-80 blur-[1px]" />
-          <div className="cinema-lens-flare pointer-events-none absolute top-1/2 left-1/2 h-16 w-[70vw] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-rose-500/35 to-transparent blur-2xl" />
+        {/* Micro Overline */}
+        <p className="elite-overline mb-3 text-[10px] font-semibold tracking-[0.48em] text-amber-200/70 uppercase sm:text-[11px]">
+          KİŞİSEL STÜDYO DENEYİMİ
+        </p>
 
-          {/* Glowing Bespoke Prism "N" Monogram */}
-          <div className="mb-5 animate-zoom-in">
-            <NurgulLogo
-              size={68}
-              className="drop-shadow-[0_0_32px_rgba(244,63,94,0.65)]"
-            />
-          </div>
+        {/* Main Platinum-Champagne Brand Title */}
+        <h1 className="elite-title font-display bg-gradient-to-b from-white via-stone-100 to-amber-200/85 bg-clip-text text-3xl font-bold tracking-[0.22em] text-transparent uppercase sm:text-5xl md:text-[54px]">
+          NURGÜL STUDIO
+        </h1>
 
-          {/* Marvel-Inspired Crimson/Glass Studio Title Plate */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-r from-rose-600/90 via-red-600/90 to-indigo-700/90 px-7 py-3.5 shadow-[0_0_80px_rgba(225,29,72,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] sm:px-12 sm:py-4">
-            <div className="cinema-title-sheen pointer-events-none absolute inset-0" />
-            <h1 className="font-display text-3xl font-extrabold tracking-[0.18em] text-white uppercase drop-shadow-md sm:text-5xl md:text-6xl">
-              NURGÜL STUDIO
-            </h1>
-          </div>
+        {/* Slow Expanding Champagne Hairline */}
+        <div
+          className={`mt-7 h-px bg-gradient-to-r from-transparent via-amber-200/55 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === 'enter' ? 'w-0 opacity-0' : 'w-48 opacity-100 sm:w-64'
+          }`}
+        />
 
-          {/* Expanding Hollywood Subtitle Divider + Welcome Line */}
-          <div className="mt-6 flex items-center gap-4">
-            <span className="cinema-line-expand h-[1px] w-12 bg-gradient-to-r from-transparent to-rose-400/90 sm:w-20" />
-            <p className="cinema-subtitle-reveal font-display text-sm font-bold tracking-[0.26em] text-rose-100 uppercase sm:text-lg">
-              NURGÜL STUDIO&apos;YA HOŞ GELDİNİZ
-            </p>
-            <span className="cinema-line-expand h-[1px] w-12 bg-gradient-to-l from-transparent to-indigo-400/90 sm:w-20" />
-          </div>
+        {/* Refined Welcome Line */}
+        <p
+          className={`mt-6 font-display text-sm font-medium tracking-[0.18em] text-stone-300/90 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-lg ${
+            phase === 'enter'
+              ? 'translate-y-3 opacity-0 blur-[3px]'
+              : 'translate-y-0 opacity-100 blur-0'
+          }`}
+        >
+          Nurgül Studio&apos;ya Hoş Geldiniz
+        </p>
 
-          <p className="cinema-subtitle-reveal mt-3 text-[11px] font-medium tracking-[0.32em] text-slate-400 uppercase">
-            30 PROFESYONEL ARAÇ • SINIRSIZ &bull; ÖZEL TASARIM
-          </p>
-        </div>
-      )}
+        <p
+          className={`mt-3 text-[11px] font-normal tracking-[0.26em] text-stone-500 uppercase transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === 'enter' ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          PDF &bull; Görsel &bull; Ofis
+        </p>
+      </div>
 
-      {/* Subtle Skip Button */}
+      {/* Minimal Whisper Skip Control */}
       <button
         onClick={handleSkip}
-        className="absolute right-6 bottom-[11vh] z-40 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-white/80 backdrop-blur-md transition hover:bg-white/20 hover:text-white"
+        className="absolute right-6 bottom-[10vh] z-20 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] text-stone-400 uppercase backdrop-blur-md transition hover:border-white/25 hover:bg-white/10 hover:text-stone-100"
       >
-        Atla →
+        Geç
       </button>
     </div>
   );

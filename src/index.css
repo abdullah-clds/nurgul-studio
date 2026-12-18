@@ -410,153 +410,105 @@
 }
 
 /* =========================================================
-   HOLLYWOOD / MARVEL-STYLE CINEMATIC INTRO ANIMATIONS
+   ELITE SLOW CINEMATIC INTRO & MOBILE iOS DOCK
    ========================================================= */
 
-.cinema-scanlines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+@keyframes eliteAuraBreathe {
+  0% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0.85; transform: scale(1); }
 }
 
-.cinema-flip-stage {
-  perspective: 1200px;
+.elite-aura {
+  animation: eliteAuraBreathe 5s ease-in-out forwards;
 }
 
-@keyframes cinemaPageFlip {
+@keyframes eliteEmblemReveal {
   0% {
     opacity: 0;
-    transform: rotateX(-22deg) scale(1.18);
-    filter: brightness(1.5) blur(2px);
-  }
-  35% {
-    opacity: 1;
-    transform: rotateX(0deg) scale(1);
-    filter: brightness(1.05) blur(0);
-  }
-  100% {
-    opacity: 0.85;
-    transform: rotateX(12deg) scale(0.94);
-    filter: brightness(0.85);
-  }
-}
-
-.cinema-page-flip {
-  animation: cinemaPageFlip 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes cinemaPullback {
-  0% {
-    opacity: 0;
-    transform: scale(2.15);
-    filter: blur(10px);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(0.985);
-    filter: blur(0);
+    transform: translateY(14px) scale(0.9);
+    filter: blur(12px);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
 
-.cinema-title-pullback {
-  animation: cinemaPullback 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.elite-emblem-reveal {
+  animation: eliteEmblemReveal 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes cinemaLensFlare {
+@keyframes eliteOverlineReveal {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scaleX(0.15);
-  }
-  40% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scaleX(1.1);
+    letter-spacing: 0.65em;
   }
   100% {
-    opacity: 0.25;
-    transform: translate(-50%, -50%) scaleX(0.9);
+    opacity: 1;
+    letter-spacing: 0.48em;
   }
 }
 
-.cinema-lens-flare {
-  animation: cinemaLensFlare 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.elite-overline {
+  opacity: 0;
+  animation: eliteOverlineReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
 }
 
-@keyframes cinemaTitleSheen {
-  0% {
-    transform: translateX(-140%) skewX(-22deg);
-  }
-  100% {
-    transform: translateX(240%) skewX(-22deg);
-  }
-}
-
-.cinema-title-sheen {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.48),
-    transparent
-  );
-  width: 42%;
-  animation: cinemaTitleSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
-}
-
-@keyframes cinemaSubtitleReveal {
+@keyframes eliteTitleReveal {
   0% {
     opacity: 0;
-    transform: translateY(10px);
-    letter-spacing: 0.42em;
+    transform: translateY(12px);
+    letter-spacing: 0.36em;
+    filter: blur(8px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-.cinema-subtitle-reveal {
-  opacity: 0;
-  animation: cinemaSubtitleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-}
-
-@keyframes cinemaLineExpand {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-.cinema-line-expand {
-  animation: cinemaLineExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
-}
-
-@keyframes cinemaWarpExit {
-  0% {
-    opacity: 1;
-    transform: scale(1);
+    letter-spacing: 0.22em;
     filter: blur(0);
   }
-  100% {
+}
+
+.elite-title {
+  opacity: 0;
+  animation: eliteTitleReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+/* Native iOS Liquid Glass Floating Mobile Bottom Dock */
+.apple-mobile-dock {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(36px) saturate(210%);
+  -webkit-backdrop-filter: blur(36px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 44px -10px rgba(15, 23, 42, 0.22),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.dark .apple-mobile-dock {
+  background: rgba(16, 20, 32, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 22px 50px -10px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+@keyframes sheetSlideUp {
+  0% {
     opacity: 0;
-    transform: scale(1.22);
-    filter: blur(12px);
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-.cinema-warp-exit {
-  animation: cinemaWarpExit 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.animate-sheet-up {
+  animation: sheetSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Smooth Sidebar Navigation Item */

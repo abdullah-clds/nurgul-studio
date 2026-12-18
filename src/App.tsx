@@ -18,6 +18,8 @@ import {
   FileSpreadsheet,
   Image as ImageIcon,
   ScanText,
+  Menu,
+  X,
 } from 'lucide-react';
 import { CATEGORIES, TOOLS, ToolCategory, ToolDefinition } from './types/tools';
 import { ToolIcon } from './components/common/IconMap';
@@ -84,6 +86,7 @@ export default function App() {
   });
   const [selectedCat, setSelectedCat] = useState<ViewFilter>('all');
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem('nurgul-intro-played') !== '1';
@@ -189,6 +192,7 @@ export default function App() {
 
   const selectCategory = (cat: ViewFilter) => {
     setSelectedCat(cat);
+    setMobileMenuOpen(false);
     if (activeToolId) {
       setActiveToolId(null);
       window.location.hash = '';
@@ -650,45 +654,6 @@ export default function App() {
                 </div>
               </ScrollReveal>
 
-              {/* Mobile Horizontal Category Pill Strip */}
-              <div className="flex overflow-x-auto pb-1 lg:hidden">
-                <div className="apple-pill-bar inline-flex items-center gap-1 rounded-[18px] p-1.5">
-                  <button
-                    onClick={() => selectCategory('all')}
-                    className={`whitespace-nowrap rounded-[12px] px-3 py-1.5 text-xs font-semibold transition ${
-                      selectedCat === 'all'
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
-                        : 'text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    Tümü ({TOOLS.length})
-                  </button>
-                  <button
-                    onClick={() => selectCategory('favorites')}
-                    className={`whitespace-nowrap rounded-[12px] px-3 py-1.5 text-xs font-semibold transition ${
-                      selectedCat === 'favorites'
-                        ? 'bg-amber-500 text-white'
-                        : 'text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    Favoriler ({favorites.length})
-                  </button>
-                  {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
-                    <button
-                      key={cat.id}
-                      onClick={() => selectCategory(cat.id as ToolCategory)}
-                      className={`whitespace-nowrap rounded-[12px] px-3 py-1.5 text-xs font-semibold transition ${
-                        selectedCat === cat.id
-                          ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
-                          : 'text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               {/* Tool Sections with Scroll & Category-Switch Animations */}
               {selectedCat === 'all' ? (
                 <div key="view-all" className="animate-view-enter space-y-10">
@@ -772,8 +737,8 @@ export default function App() {
         </main>
       </div>
 
-      {/* Frosted Footer */}
-      <footer className="mt-14 border-t border-white/55 bg-white/40 py-6 text-center text-xs text-slate-600 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-400">
+      {/* Frosted Footer (with extra bottom spacing on mobile for floating iOS dock) */}
+      <footer className="mt-14 border-t border-white/55 bg-white/40 pt-6 pb-28 text-center text-xs text-slate-600 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-400 lg:pb-6">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
           <p>
             <strong className="font-semibold text-slate-900 dark:text-white">Nurgül Studio</strong>{' '}
@@ -811,6 +776,153 @@ export default function App() {
         onSelectTool={openTool}
         favorites={favorites}
       />
+
+      {/* Native Mobile App-Style Floating iOS Liquid Glass Bottom Tab Bar */}
+      <nav
+        aria-label="Mobil Alt Menü"
+        className="fixed right-3 bottom-3 left-3 z-40 lg:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="apple-mobile-dock mx-auto grid max-w-md grid-cols-5 items-center gap-1 rounded-[26px] p-1.5">
+          {[
+            {
+              key: 'all',
+              label: 'Stüdyo',
+              Icon: LayoutGrid,
+              active: !activeToolId && selectedCat === 'all' && !mobileMenuOpen,
+              onClick: () => selectCategory('all'),
+            },
+            {
+              key: 'pdf-edit',
+              label: 'PDF',
+              Icon: Layers,
+              active: !activeToolId && selectedCat === 'pdf-edit' && !mobileMenuOpen,
+              onClick: () => selectCategory('pdf-edit'),
+            },
+            {
+              key: 'image',
+              label: 'Görsel',
+              Icon: ImageIcon,
+              active: !activeToolId && selectedCat === 'image' && !mobileMenuOpen,
+              onClick: () => selectCategory('image'),
+            },
+            {
+              key: 'search',
+              label: 'Ara',
+              Icon: Search,
+              active: spotlightOpen,
+              onClick: () => {
+                setMobileMenuOpen(false);
+                setSpotlightOpen(true);
+              },
+            },
+            {
+              key: 'menu',
+              label: 'Menü',
+              Icon: mobileMenuOpen ? X : Menu,
+              active: mobileMenuOpen,
+              onClick: () => setMobileMenuOpen((v) => !v),
+            },
+          ].map((tab) => {
+            const TabIcon = tab.Icon;
+            return (
+              <button
+                key={tab.key}
+                onClick={tab.onClick}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-[20px] py-2 transition-all duration-250 active:scale-95 ${
+                  tab.active
+                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-950'
+                    : 'text-slate-600 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/10'
+                }`}
+              >
+                <TabIcon className="h-[19px] w-[19px]" />
+                <span className="text-[10px] font-semibold tracking-tight">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Mobile Bottom Sheet Drawer (All Categories & Quick Views) */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 flex items-end justify-center bg-slate-950/35 px-3 pb-24 backdrop-blur-xs lg:hidden dark:bg-black/60"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="apple-spotlight-panel animate-sheet-up max-h-[70vh] w-full max-w-md overflow-y-auto rounded-[28px] p-5"
+          >
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-400/40" />
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">
+                Tüm Kategoriler
+              </span>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-full bg-slate-900/8 p-1.5 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mb-3 grid grid-cols-2 gap-2">
+              <button
+                onClick={() => selectCategory('favorites')}
+                className="flex items-center justify-between rounded-2xl border border-white/60 bg-white/60 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100"
+              >
+                <span className="flex items-center gap-2">
+                  <Star className="h-4 w-4 text-amber-500" /> Favoriler
+                </span>
+                <span className="tabular-nums opacity-65">{favorites.length}</span>
+              </button>
+              <button
+                onClick={() => selectCategory('recent')}
+                className="flex items-center justify-between rounded-2xl border border-white/60 bg-white/60 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100"
+              >
+                <span className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-sky-500" /> Son Açılan
+                </span>
+                <span className="tabular-nums opacity-65">{recentIds.length}</span>
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
+                const count = TOOLS.filter((t) => t.category === cat.id).length;
+                const catStyle = CATEGORY_STYLES[cat.id as ToolCategory];
+                const CatIcon = catStyle.icon;
+                const isActive = !activeToolId && selectedCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => selectCategory(cat.id as ToolCategory)}
+                    className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold transition ${
+                      isActive
+                        ? 'apple-nav-item-active'
+                        : 'text-slate-800 hover:bg-white/60 dark:text-slate-100 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span
+                        className={`flex h-8 w-8 items-center justify-center rounded-[10px] ${
+                          isActive ? catStyle.squircle : catStyle.softIcon
+                        }`}
+                      >
+                        <CatIcon className="h-4 w-4" />
+                      </span>
+                      {cat.label}
+                    </span>
+                    <span className="rounded-full bg-slate-900/6 px-2 py-0.5 text-xs font-bold tabular-nums dark:bg-white/10">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Global Galloping Horse Download Progress Toast */}
       <HorseDownloadToast />

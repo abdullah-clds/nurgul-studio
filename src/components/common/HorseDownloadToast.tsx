@@ -51,7 +51,7 @@ export const HorseDownloadToast: React.FC = () => {
   if (!state.visible) return null;
 
   return (
-    <div className="fixed right-5 bottom-5 z-50 w-[330px] max-w-[calc(100vw-2.5rem)] animate-zoom-in">
+    <div className="fixed right-4 bottom-24 z-50 w-[330px] max-w-[calc(100vw-2rem)] animate-zoom-in lg:right-5 lg:bottom-5">
       <div className="relative">
         <HorseProgress
           progress={state.progress}
