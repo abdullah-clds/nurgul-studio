@@ -8,12 +8,14 @@ import {
   readFileAsArrayBuffer,
   stripExtension,
 } from '../../../utils/fileHelpers';
+import { loadPdfJsDocument, renderPdfPageToDataUrl } from '../../../utils/pdfEngine';
 
 type LayoutMode = 'a4-fit' | '2-up' | '4-up';
 
 export const PdfNupTool: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [samplePages, setSamplePages] = useState<string[]>([]);
   const [mode, setMode] = useState<LayoutMode>('2-up');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +27,19 @@ export const PdfNupTool: React.FC = () => {
     setError(null);
     setSuccess(null);
     setFile(f);
-    setBytes(await readFileAsArrayBuffer(f));
+    const buf = await readFileAsArrayBuffer(f);
+    setBytes(buf);
+    setSamplePages([]);
+    loadPdfJsDocument(buf)
+      .then(async (doc) => {
+        const urls: string[] = [];
+        const count = Math.min(4, doc.numPages);
+        for (let i = 1; i <= count; i++) {
+          urls.push(await renderPdfPageToDataUrl(doc, i, 0.5, 'image/jpeg', 0.8));
+        }
+        setSamplePages(urls);
+      })
+      .catch(() => {});
   };
 
   const handleProcess = async () => {
@@ -171,6 +185,42 @@ export const PdfNupTool: React.FC = () => {
             {busy ? 'Oluşturuluyor...' : 'Uygula ve İndir'}
             {!busy && <Download className="h-4 w-4" />}
           </button>
+
+          {/* Live Sheet Layout Preview */}
+          {samplePages.length > 0 && (
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+              <p className="mb-3 text-xs font-bold text-slate-700 dark:text-slate-200">
+                Canlı Baskı Düzeni Önizleme ({mode === '2-up' ? 'Yatay A4 — 2 Sayfa' : mode === '4-up' ? 'Dikey A4 — 4 Sayfa (2×2)' : 'Standart A4'})
+              </p>
+              <div
+                className={`mx-auto rounded-xl border border-slate-300 bg-white p-3 shadow-md ${
+                  mode === '2-up' ? 'aspect-[1.41/1] max-w-lg' : 'aspect-[1/1.41] max-w-xs'
+                }`}
+              >
+                {mode === 'a4-fit' && (
+                  <img src={samplePages[0]} alt="Sayfa 1" className="h-full w-full object-contain" />
+                )}
+                {mode === '2-up' && (
+                  <div className="grid h-full grid-cols-2 gap-2">
+                    {samplePages.slice(0, 2).map((src, i) => (
+                      <div key={i} className="flex items-center justify-center rounded border border-slate-100 bg-slate-50 p-1">
+                        <img src={src} alt={`S.${i + 1}`} className="max-h-full max-w-full object-contain" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {mode === '4-up' && (
+                  <div className="grid h-full grid-cols-2 grid-rows-2 gap-2">
+                    {samplePages.slice(0, 4).map((src, i) => (
+                      <div key={i} className="flex items-center justify-center rounded border border-slate-100 bg-slate-50 p-1">
+                        <img src={src} alt={`S.${i + 1}`} className="max-h-full max-w-full object-contain" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

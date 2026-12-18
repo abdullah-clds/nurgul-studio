@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { Download, Eraser, Loader2, Save } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { PdfLivePreview } from '../../common/PdfLivePreview';
 import {
   downloadUint8Array,
   formatBytes,
@@ -94,7 +95,8 @@ export const PdfMetadataTool: React.FC = () => {
       )}
 
       {file && (
-        <div className="space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               { key: 'title', label: 'Başlık (Title)' },
@@ -137,6 +139,11 @@ export const PdfMetadataTool: React.FC = () => {
               Kaydet ve İndir
               {!busy && <Download className="h-4 w-4" />}
             </button>
+          </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <PdfLivePreview bytes={bytes} title="Belge Önizleme" />
           </div>
         </div>
       )}

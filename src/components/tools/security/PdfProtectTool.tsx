@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { Download, Loader2, Lock } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { PdfLivePreview } from '../../common/PdfLivePreview';
 import {
   downloadUint8Array,
   formatBytes,
@@ -86,7 +87,8 @@ export const PdfProtectTool: React.FC = () => {
       )}
 
       {file && (
-        <div className="max-w-xl space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -154,6 +156,21 @@ export const PdfProtectTool: React.FC = () => {
             PDF Şifrele ve İndir
             {!busy && <Download className="h-4 w-4" />}
           </button>
+          </div>
+
+          <div className="lg:col-span-5">
+            <PdfLivePreview
+              bytes={bytes}
+              title="Şifrelenecek Belge Önizleme"
+              overlay={() =>
+                userPassword.trim() ? (
+                  <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 text-[10px] font-bold text-white shadow">
+                    <Lock className="h-3 w-3" /> Parola Korumalı
+                  </div>
+                ) : null
+              }
+            />
+          </div>
         </div>
       )}
     </div>

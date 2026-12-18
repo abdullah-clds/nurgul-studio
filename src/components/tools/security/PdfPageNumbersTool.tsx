@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PDFDocument, rgb } from '@cantoo/pdf-lib';
 import { Download, Hash, Loader2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { PdfLivePreview } from '../../common/PdfLivePreview';
 import {
   downloadUint8Array,
   formatBytes,
@@ -97,93 +98,130 @@ export const PdfPageNumbersTool: React.FC = () => {
       )}
 
       {file && (
-        <div className="space-y-5">
-          <div>
-            <label className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Konum Seçin
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
+            <div>
+              <label className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Konum Seçin
+              </label>
+              <div className="grid max-w-md grid-cols-3 gap-2">
+                {[
+                  { id: 'top-left' as PosKey, label: 'Üst Sol' },
+                  { id: 'top-center' as PosKey, label: 'Üst Orta' },
+                  { id: 'top-right' as PosKey, label: 'Üst Sağ' },
+                  { id: 'bottom-left' as PosKey, label: 'Alt Sol' },
+                  { id: 'bottom-center' as PosKey, label: 'Alt Orta' },
+                  { id: 'bottom-right' as PosKey, label: 'Alt Sağ' },
+                ].map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => setPosition(p.id)}
+                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                      position === p.id
+                        ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                        : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-400'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                  Format ({`{n}`} = sayfa, {`{total}`} = toplam)
+                </label>
+                <input
+                  type="text"
+                  value={format}
+                  onChange={(e) => setFormat(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                  Başlangıç Numarası
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  value={startNum}
+                  onChange={(e) => setStartNum(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                  Yazı Boyutu ({fontSize}pt)
+                </label>
+                <input
+                  type="range"
+                  min={8}
+                  max={20}
+                  value={fontSize}
+                  onChange={(e) => setFontSize(parseInt(e.target.value, 10))}
+                  className="mt-2 w-full accent-indigo-600"
+                />
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <input
+                type="checkbox"
+                checked={skipFirst}
+                onChange={(e) => setSkipFirst(e.target.checked)}
+                className="rounded accent-indigo-600"
+              />
+              İlk sayfayı (kapak sayfası) numaralandırmadan atla
             </label>
-            <div className="grid grid-cols-3 gap-2 max-w-md">
-              {[
-                { id: 'top-left' as PosKey, label: 'Üst Sol' },
-                { id: 'top-center' as PosKey, label: 'Üst Orta' },
-                { id: 'top-right' as PosKey, label: 'Üst Sağ' },
-                { id: 'bottom-left' as PosKey, label: 'Alt Sol' },
-                { id: 'bottom-center' as PosKey, label: 'Alt Orta' },
-                { id: 'bottom-right' as PosKey, label: 'Alt Sağ' },
-              ].map((p) => (
-                <button
-                  key={p.id}
-                  onClick={() => setPosition(p.id)}
-                  className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                    position === p.id
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-                      : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-400'
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
+
+            <button
+              onClick={handleApply}
+              disabled={busy}
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Hash className="h-4 w-4" />}
+              Sayfa Numaralarını Ekle ve İndir
+              {!busy && <Download className="h-4 w-4" />}
+            </button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                Format ({`{n}`} = sayfa, {`{total}`} = toplam)
-              </label>
-              <input
-                type="text"
-                value={format}
-                onChange={(e) => setFormat(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                Başlangıç Numarası
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={startNum}
-                onChange={(e) => setStartNum(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                Yazı Boyutu ({fontSize}pt)
-              </label>
-              <input
-                type="range"
-                min={8}
-                max={20}
-                value={fontSize}
-                onChange={(e) => setFontSize(parseInt(e.target.value, 10))}
-                className="mt-2 w-full accent-indigo-600"
-              />
-            </div>
-          </div>
-
-          <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-            <input
-              type="checkbox"
-              checked={skipFirst}
-              onChange={(e) => setSkipFirst(e.target.checked)}
-              className="rounded accent-indigo-600"
+          <div className="lg:col-span-5">
+            <PdfLivePreview
+              bytes={bytes}
+              title="Canlı Sayfa Numarası Önizleme"
+              overlay={({ page, total }) => {
+                if (skipFirst && page === 1) {
+                  return (
+                    <div className="flex h-full items-end justify-center pb-3">
+                      <span className="rounded-full bg-amber-500/90 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
+                        Kapak sayfası (numara atlandı)
+                      </span>
+                    </div>
+                  );
+                }
+                const label = format
+                  .replace(/\{n\}/g, String(page + startNum - 1))
+                  .replace(/\{total\}/g, String(total + startNum - 1));
+                const vert = position.startsWith('top') ? 'top-3' : 'bottom-3';
+                const horiz = position.endsWith('left')
+                  ? 'left-4'
+                  : position.endsWith('right')
+                  ? 'right-4'
+                  : 'left-1/2 -translate-x-1/2';
+                return (
+                  <span
+                    style={{ fontSize: `${Math.max(10, fontSize * 0.9)}px` }}
+                    className={`absolute ${vert} ${horiz} rounded bg-indigo-600/12 px-2 py-0.5 font-semibold text-slate-800 ring-1 ring-indigo-500/40`}
+                  >
+                    {label}
+                  </span>
+                );
+              }}
             />
-            İlk sayfayı (kapak sayfası) numaralandırmadan atla
-          </label>
-
-          <button
-            onClick={handleApply}
-            disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
-          >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Hash className="h-4 w-4" />}
-            Sayfa Numaralarını Ekle ve İndir
-            {!busy && <Download className="h-4 w-4" />}
-          </button>
+          </div>
         </div>
       )}
     </div>

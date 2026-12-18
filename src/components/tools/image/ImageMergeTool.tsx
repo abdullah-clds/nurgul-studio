@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PDFDocument } from '@cantoo/pdf-lib';
-import { Download, LayoutPanelLeft, Loader2, Trash2 } from 'lucide-react';
+import { Download, Eye, LayoutPanelLeft, Loader2, Trash2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
 import { downloadBlob, downloadUint8Array } from '../../../utils/fileHelpers';
 
@@ -11,7 +11,24 @@ export const ImageMergeTool: React.FC = () => {
   const [direction, setDirection] = useState<MergeDirection>('vertical');
   const [gap, setGap] = useState(24);
   const [bgColor, setBgColor] = useState('#ffffff');
+  const [livePreviewUrl, setLivePreviewUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (files.length < 2) {
+      setLivePreviewUrl(null);
+      return;
+    }
+    let cancelled = false;
+    renderMergedCanvas()
+      .then((c) => {
+        if (!cancelled) setLivePreviewUrl(c.toDataURL('image/jpeg', 0.8));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [files, direction, gap, bgColor]);
 
   const handleAdd = (added: File[]) => {
     const imgs = added
@@ -240,6 +257,23 @@ export const ImageMergeTool: React.FC = () => {
               <Download className="h-4 w-4" /> Tek Sayfa A4 PDF İndir
             </button>
           </div>
+
+          {/* Live Combined Collage Preview */}
+          {livePreviewUrl && (
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+              <p className="mb-3 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                <Eye className="h-3.5 w-3.5 text-purple-500" />
+                Canlı Birleştirilmiş Görsel Önizleme
+              </p>
+              <div className="flex justify-center rounded-xl bg-slate-200/60 p-4 dark:bg-slate-950/60">
+                <img
+                  src={livePreviewUrl}
+                  alt="Birleştirilmiş Önizleme"
+                  className="max-h-[420px] max-w-full rounded-lg border border-slate-300 shadow-md dark:border-slate-700"
+                />
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

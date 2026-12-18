@@ -3,6 +3,7 @@ import { PDFDocument } from '@cantoo/pdf-lib';
 import { Download, Loader2, Minimize2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
 import { HorseProgress } from '../../common/HorseProgress';
+import { PdfLivePreview } from '../../common/PdfLivePreview';
 import {
   downloadUint8Array,
   formatBytes,
@@ -135,7 +136,8 @@ export const PdfCompressTool: React.FC = () => {
       )}
 
       {file && (
-        <div className="space-y-5">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
           <div className="grid gap-3 sm:grid-cols-3">
             {[
               {
@@ -251,6 +253,14 @@ export const PdfCompressTool: React.FC = () => {
               </span>
             </div>
           )}
+          </div>
+
+          <div className="lg:col-span-5">
+            <PdfLivePreview
+              bytes={result ? result.bytes.slice().buffer : bytes}
+              title={result ? 'Sıkıştırılmış Belge Önizleme' : 'Orijinal Belge Önizleme'}
+            />
+          </div>
         </div>
       )}
     </div>

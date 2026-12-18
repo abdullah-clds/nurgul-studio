@@ -15,6 +15,7 @@ import {
   parsePageRanges,
   readFileAsArrayBuffer,
 } from '../../../utils/fileHelpers';
+import { loadPdfJsDocument, renderPdfPageToDataUrl } from '../../../utils/pdfEngine';
 
 interface MergeItem {
   id: string;
@@ -22,6 +23,7 @@ interface MergeItem {
   pageCount: number;
   range: string;
   bytes: ArrayBuffer;
+  thumb?: string;
 }
 
 export const PdfMergeTool: React.FC = () => {
@@ -42,12 +44,20 @@ export const PdfMergeTool: React.FC = () => {
       try {
         const bytes = await readFileAsArrayBuffer(file);
         const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+        let thumb: string | undefined;
+        try {
+          const pdfJsDoc = await loadPdfJsDocument(bytes);
+          thumb = await renderPdfPageToDataUrl(pdfJsDoc, 1, 0.35, 'image/jpeg', 0.72);
+        } catch {
+          thumb = undefined;
+        }
         added.push({
           id: `${file.name}-${Date.now()}-${Math.random()}`,
           file,
           pageCount: doc.getPageCount(),
           range: `1-${doc.getPageCount()}`,
           bytes,
+          thumb,
         });
       } catch {
         setError(`"${file.name}" okunamadı. Şifreli veya bozuk olabilir.`);
@@ -149,7 +159,15 @@ export const PdfMergeTool: React.FC = () => {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
                     {idx + 1}
                   </span>
-                  <FileText className="h-5 w-5 shrink-0 text-rose-500" />
+                  {item.thumb ? (
+                    <img
+                      src={item.thumb}
+                      alt={item.file.name}
+                      className="h-12 w-9 shrink-0 rounded border border-slate-200 bg-white object-contain shadow-2xs"
+                    />
+                  ) : (
+                    <FileText className="h-5 w-5 shrink-0 text-rose-500" />
+                  )}
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-100">
                       {item.file.name}

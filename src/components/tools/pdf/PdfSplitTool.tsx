@@ -10,6 +10,7 @@ import {
   readFileAsArrayBuffer,
   stripExtension,
 } from '../../../utils/fileHelpers';
+import { loadPdfJsDocument, renderPdfPageToDataUrl } from '../../../utils/pdfEngine';
 
 type SplitMode = 'extract' | 'every-n' | 'all-single';
 
@@ -17,6 +18,7 @@ export const PdfSplitTool: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
   const [pageCount, setPageCount] = useState(0);
+  const [thumbs, setThumbs] = useState<string[]>([]);
   const [mode, setMode] = useState<SplitMode>('extract');
   const [rangeText, setRangeText] = useState('1-3');
   const [everyN, setEveryN] = useState(2);
@@ -36,6 +38,17 @@ export const PdfSplitTool: React.FC = () => {
       setBytes(buf);
       setPageCount(doc.getPageCount());
       setRangeText(`1-${Math.min(3, doc.getPageCount())}`);
+      setThumbs([]);
+      loadPdfJsDocument(buf)
+        .then(async (pdfJsDoc) => {
+          const urls: string[] = [];
+          const limit = Math.min(pdfJsDoc.numPages, 24);
+          for (let i = 1; i <= limit; i++) {
+            urls.push(await renderPdfPageToDataUrl(pdfJsDoc, i, 0.35, 'image/jpeg', 0.72));
+          }
+          setThumbs(urls);
+        })
+        .catch(() => {});
     } catch {
       setError('PDF dosyası okunamadı.');
     }
@@ -211,6 +224,64 @@ export const PdfSplitTool: React.FC = () => {
               ? 'Sayfaları Ayıkla ve İndir'
               : 'Böl ve ZIP Olarak İndir'}
           </button>
+
+          {/* Live Visual Page Split Preview */}
+          {thumbs.length > 0 && (
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+              <p className="mb-3 text-xs font-bold text-slate-700 dark:text-slate-200">
+                Canlı Sayfa Önizleme — {mode === 'extract' ? 'Seçilen sayfalar yeşil çerçeveyle gösterilir (tıklayarak ekleyip çıkarabilirsiniz)' : 'Bölünecek bölümler aşağıda gösterilir'}
+              </p>
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+                {thumbs.map((src, idx) => {
+                  const selectedSet = new Set(parsePageRanges(rangeText, pageCount));
+                  const isIncluded = mode !== 'extract' || selectedSet.has(idx);
+                  const partNum =
+                    mode === 'every-n'
+                      ? Math.floor(idx / Math.max(1, everyN)) + 1
+                      : mode === 'all-single'
+                      ? idx + 1
+                      : 1;
+
+                  const togglePage = () => {
+                    if (mode !== 'extract') return;
+                    const next = new Set(selectedSet);
+                    if (next.has(idx)) next.delete(idx);
+                    else next.add(idx);
+                    const sorted = Array.from(next)
+                      .sort((a, b) => a - b)
+                      .map((n) => n + 1);
+                    setRangeText(sorted.join(', '));
+                  };
+
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={togglePage}
+                      className={`group relative overflow-hidden rounded-xl border-2 bg-white p-1.5 text-left transition ${
+                        isIncluded
+                          ? 'border-emerald-500 shadow-sm ring-2 ring-emerald-500/20'
+                          : 'border-slate-200 opacity-45 grayscale hover:opacity-80 dark:border-slate-700'
+                      }`}
+                    >
+                      <span
+                        className={`absolute top-2 left-2 z-10 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white ${
+                          isIncluded ? 'bg-emerald-600' : 'bg-slate-600'
+                        }`}
+                      >
+                        {mode === 'extract' ? `S.${idx + 1}` : `Bölüm ${partNum}`}
+                      </span>
+                      <img
+                        src={src}
+                        alt={`Sayfa ${idx + 1}`}
+                        className="aspect-[3/4] w-full rounded object-contain"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Download, Link2, Link2Off, Maximize2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Download, Eye, Link2, Link2Off, Maximize2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
 import { downloadBlob, stripExtension } from '../../../utils/fileHelpers';
 
@@ -20,6 +20,34 @@ export const ImageResizeTool: React.FC = () => {
   const [lockRatio, setLockRatio] = useState(true);
   const [fitMode, setFitMode] = useState<'cover' | 'contain' | 'stretch'>('cover');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png' | 'image/webp'>('image/jpeg');
+  const previewCanvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (!imgEl || !previewCanvasRef.current) return;
+    const canvas = previewCanvasRef.current;
+    const maxPreview = 420;
+    const ratio = Math.min(1, maxPreview / Math.max(width, height));
+    const pw = Math.max(40, Math.round(width * ratio));
+    const ph = Math.max(40, Math.round(height * ratio));
+    canvas.width = pw;
+    canvas.height = ph;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, pw, ph);
+    if (fitMode === 'stretch') {
+      ctx.drawImage(imgEl, 0, 0, pw, ph);
+    } else if (fitMode === 'contain') {
+      const scale = Math.min(pw / imgEl.naturalWidth, ph / imgEl.naturalHeight);
+      const dw = imgEl.naturalWidth * scale;
+      const dh = imgEl.naturalHeight * scale;
+      ctx.drawImage(imgEl, (pw - dw) / 2, (ph - dh) / 2, dw, dh);
+    } else {
+      const scale = Math.max(pw / imgEl.naturalWidth, ph / imgEl.naturalHeight);
+      const dw = imgEl.naturalWidth * scale;
+      const dh = imgEl.naturalHeight * scale;
+      ctx.drawImage(imgEl, (pw - dw) / 2, (ph - dh) / 2, dw, dh);
+    }
+  }, [imgEl, width, height, fitMode]);
 
   const handleFile = (files: File[]) => {
     const f = files[0];
@@ -190,6 +218,20 @@ export const ImageResizeTool: React.FC = () => {
               Yeniden Boyutlandır ve İndir ({width}×{height})
               <Download className="h-4 w-4" />
             </button>
+          </div>
+
+          {/* Live Resized Canvas Preview */}
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+            <p className="mb-3 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <Eye className="h-3.5 w-3.5 text-purple-500" />
+              Canlı Çıktı Önizleme ({width}×{height}px — {fitMode === 'cover' ? 'Ortala & Doldur' : fitMode === 'contain' ? 'Kırpmadan Sığdır' : 'Esnet'})
+            </p>
+            <div className="flex items-center justify-center rounded-xl bg-slate-200/60 p-4 dark:bg-slate-950/60">
+              <canvas
+                ref={previewCanvasRef}
+                className="max-h-[360px] max-w-full rounded-lg border border-slate-300 bg-white shadow-md dark:border-slate-700"
+              />
+            </div>
           </div>
         </div>
       )}

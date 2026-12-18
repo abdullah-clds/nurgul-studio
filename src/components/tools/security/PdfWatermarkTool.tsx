@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PDFDocument, degrees, rgb } from '@cantoo/pdf-lib';
 import { Download, Loader2, Stamp } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { PdfLivePreview } from '../../common/PdfLivePreview';
 import {
   downloadUint8Array,
   formatBytes,
@@ -217,28 +218,45 @@ export const PdfWatermarkTool: React.FC = () => {
             </button>
           </div>
 
-          {/* Visual Mock Preview */}
-          <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-100 p-6 dark:border-slate-800 dark:bg-slate-950">
-            <div className="relative flex aspect-[1/1.41] w-56 items-center justify-center overflow-hidden rounded-lg bg-white shadow-md">
-              <div className="space-y-2 p-6 opacity-20">
-                <div className="h-2.5 w-32 rounded bg-slate-400" />
-                <div className="h-2 w-40 rounded bg-slate-300" />
-                <div className="h-2 w-36 rounded bg-slate-300" />
-                <div className="h-2 w-40 rounded bg-slate-300" />
-              </div>
-              <span
-                style={{
-                  color,
-                  opacity,
-                  transform: `rotate(${-angle}deg)`,
-                  fontSize: `${Math.max(10, fontSize * 0.35)}px`,
-                }}
-                className="pointer-events-none absolute whitespace-nowrap font-bold select-none"
-              >
-                {text}
-              </span>
-            </div>
-          </div>
+          {/* Real Live PDF Page Preview with Watermark Overlay */}
+          <PdfLivePreview
+            bytes={bytes}
+            title="Canlı Filigran Önizleme"
+            overlay={() =>
+              tiled ? (
+                <div className="grid h-full w-full grid-cols-2 grid-rows-3 place-items-center p-4">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        color,
+                        opacity,
+                        transform: `rotate(${-angle}deg)`,
+                        fontSize: `${Math.max(10, Math.min(fontSize, 28) * 0.65)}px`,
+                      }}
+                      className="whitespace-nowrap font-bold select-none"
+                    >
+                      {text}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex h-full w-full items-center justify-center">
+                  <span
+                    style={{
+                      color,
+                      opacity,
+                      transform: `rotate(${-angle}deg)`,
+                      fontSize: `${Math.max(12, fontSize * 0.65)}px`,
+                    }}
+                    className="whitespace-nowrap font-bold select-none"
+                  >
+                    {text}
+                  </span>
+                </div>
+              )
+            }
+          />
         </div>
       )}
     </div>
