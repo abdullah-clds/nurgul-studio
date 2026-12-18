@@ -409,6 +409,156 @@
   animation: trackShimmer 1.6s ease-in-out infinite;
 }
 
+/* =========================================================
+   HOLLYWOOD / MARVEL-STYLE CINEMATIC INTRO ANIMATIONS
+   ========================================================= */
+
+.cinema-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.cinema-flip-stage {
+  perspective: 1200px;
+}
+
+@keyframes cinemaPageFlip {
+  0% {
+    opacity: 0;
+    transform: rotateX(-22deg) scale(1.18);
+    filter: brightness(1.5) blur(2px);
+  }
+  35% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+    filter: brightness(1.05) blur(0);
+  }
+  100% {
+    opacity: 0.85;
+    transform: rotateX(12deg) scale(0.94);
+    filter: brightness(0.85);
+  }
+}
+
+.cinema-page-flip {
+  animation: cinemaPageFlip 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinemaPullback {
+  0% {
+    opacity: 0;
+    transform: scale(2.15);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.985);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.cinema-title-pullback {
+  animation: cinemaPullback 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cinemaLensFlare {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0.15);
+  }
+  40% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scaleX(1.1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scaleX(0.9);
+  }
+}
+
+.cinema-lens-flare {
+  animation: cinemaLensFlare 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinemaTitleSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.cinema-title-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  width: 42%;
+  animation: cinemaTitleSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes cinemaSubtitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    letter-spacing: 0.42em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinema-subtitle-reveal {
+  opacity: 0;
+  animation: cinemaSubtitleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes cinemaLineExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.cinema-line-expand {
+  animation: cinemaLineExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+@keyframes cinemaWarpExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+    filter: blur(12px);
+  }
+}
+
+.cinema-warp-exit {
+  animation: cinemaWarpExit 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 /* Smooth Sidebar Navigation Item */
 .apple-nav-item {
   position: relative;

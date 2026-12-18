@@ -26,6 +26,7 @@ import { SpotlightModal } from './components/common/SpotlightModal';
 import { NurgulLogo } from './components/common/NurgulLogo';
 import { ScrollReveal } from './components/common/ScrollReveal';
 import { HorseDownloadToast } from './components/common/HorseDownloadToast';
+import { CinematicIntro } from './components/common/CinematicIntro';
 
 const CATEGORY_STYLES: Record<
   ToolCategory,
@@ -83,6 +84,13 @@ export default function App() {
   });
   const [selectedCat, setSelectedCat] = useState<ViewFilter>('all');
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('nurgul-intro-played') !== '1';
+    } catch {
+      return true;
+    }
+  });
   const [exitingView, setExitingView] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -772,9 +780,29 @@ export default function App() {
             — Nurgül için özenle hazırlandı ♥ %100 tarayıcı içi, ücretsiz ve sınırsız PDF & Ofis
             araçları.
           </p>
-          <p>Tüm dosyalar yalnızca kendi cihazının belleğinde işlenir.</p>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setShowIntro(true)}
+              className="rounded-full border border-slate-300/80 bg-white/60 px-3 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-white dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
+            >
+              🎬 İntroyu İzle
+            </button>
+            <p>Tüm dosyalar yalnızca kendi cihazının belleğinde işlenir.</p>
+          </div>
         </div>
       </footer>
+
+      {/* Hollywood / Marvel-Style Cinematic Entrance Intro */}
+      {showIntro && (
+        <CinematicIntro
+          onComplete={() => {
+            try {
+              sessionStorage.setItem('nurgul-intro-played', '1');
+            } catch {}
+            setShowIntro(false);
+          }}
+        />
+      )}
 
       {/* Apple Spotlight Floating Command Modal */}
       <SpotlightModal
