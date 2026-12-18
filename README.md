@@ -1,6 +1,6 @@
-# OfisPak Studio — Ücretsiz PDF & Ofis Dosya Stüdyosu
+# Nurgül Studio — Kişisel PDF & Ofis Dosya Stüdyosu
 
-**OfisPak Studio**, ücretli online PDF sitelerine (iLovePDF, Smallpdf, Adobe Online vb.) güçlü bir alternatif olarak geliştirilmiş, **%100 tarayıcı tabanlı**, reklamsız, sınırsız ve gizlilik odaklı bir ofis dosya dönüştürme ve düzenleme paketidir.
+**Nurgül Studio**, Nurgül için özenle hazırlanmış, ücretli online PDF sitelerine güçlü bir alternatif sunan **%100 tarayıcı tabanlı**, reklamsız, sınırsız ve gizlilik odaklı ofis dosya dönüştürme ve düzenleme paketidir.
 
 > **Gizlilik Garantisi:** Tüm PDF, Word, Excel, görsel ve OCR işlemleri tamamen kendi tarayıcınızda (WebAssembly / JavaScript) çalışır. Dosyalarınız hiçbir sunucuya yüklenmez.
 

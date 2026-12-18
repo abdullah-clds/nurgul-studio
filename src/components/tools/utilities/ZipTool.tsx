@@ -14,7 +14,7 @@ interface ZipEntry {
 export const ZipTool: React.FC = () => {
   const [tab, setTab] = useState<'create' | 'extract'>('create');
   const [filesToZip, setFilesToZip] = useState<File[]>([]);
-  const [zipName, setZipName] = useState('ofispak-arsiv.zip');
+  const [zipName, setZipName] = useState('nurgul-arsiv.zip');
   const [entries, setEntries] = useState<ZipEntry[]>([]);
   const [archiveName, setArchiveName] = useState('');
   const [busy, setBusy] = useState(false);

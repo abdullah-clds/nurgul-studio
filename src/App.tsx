@@ -154,15 +154,15 @@ export default function App() {
             onClick={goHome}
             className="flex items-center gap-2.5 text-left transition hover:opacity-90"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm dark:bg-indigo-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white shadow-sm">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
               <span className="block text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                OfisPak <span className="text-indigo-600 dark:text-indigo-400">Studio</span>
+                Nurgül <span className="text-rose-500 dark:text-rose-400">Studio</span>
               </span>
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Ücretsiz PDF & Ofis Paketi
+                Kişisel PDF & Ofis Stüdyosu
               </span>
             </div>
           </button>
@@ -227,7 +227,7 @@ export default function App() {
                     {TOOLS.length} Profesyonel Ofis & PDF Aracı — Tamamen Ücretsiz
                   </div>
                   <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                    Ücretli PDF sitelerine veda edin.
+                    Hoş geldin Nurgül — tüm ofis araçların tek yerde.
                   </h1>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
                     PDF birleştirme, sıkıştırma, imza, KVKK sansür, Word/Excel/PowerPoint
@@ -372,8 +372,8 @@ export default function App() {
       <footer className="mt-12 border-t border-slate-200/80 bg-white/60 py-6 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:bg-slate-950/60 dark:text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
           <p>
-            <strong>OfisPak Studio</strong> — Açık kaynak, reklamsız, %100 tarayıcı içi PDF & Ofis
-            araçları.
+            <strong>Nurgül Studio</strong> — Nurgül için özenle hazırlandı ♥ %100 tarayıcı içi,
+            ücretsiz ve sınırsız PDF & Ofis araçları.
           </p>
           <p>Tüm dosyalar yalnızca kendi bilgisayarınızın belleğinde işlenir.</p>
         </div>

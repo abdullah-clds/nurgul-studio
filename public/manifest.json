@@ -1,7 +1,7 @@
 {
-  "name": "OfisPak Studio",
-  "short_name": "OfisPak",
-  "description": "100% Tarayıcı Tabanlı PDF ve Ofis Dosya Dönüştürme Stüdyosu",
+  "name": "Nurgül Studio",
+  "short_name": "Nurgül Studio",
+  "description": "Nurgül için özel hazırlanan %100 tarayıcı tabanlı PDF ve Ofis Stüdyosu",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",

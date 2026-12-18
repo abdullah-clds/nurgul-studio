@@ -67,7 +67,7 @@ export const PdfCompressTool: React.FC = () => {
         doc.setTitle('');
         doc.setAuthor('');
         doc.setSubject('');
-        doc.setProducer('OfisPak Studio');
+        doc.setProducer('Nurgül Studio');
         outBytes = await doc.save({ useObjectStreams: true, addDefaultPage: false });
         setProgress(100);
       } else {
