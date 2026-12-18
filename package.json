@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && (cd dist && git init -b gh-pages && git add -A && git commit -m 'Deploy Nurgul Studio' && git remote add origin https://github.com/abdullah-clds/nurgul-studio.git && git push -f origin gh-pages && rm -rf .git)"
+    "deploy": "rm -rf dist/.git && npm run build && (cd dist && rm -rf .git && git init -b gh-pages && git add -A && git commit -m 'Deploy Nurgul Studio' && git remote add origin https://github.com/abdullah-clds/nurgul-studio.git && git push -f origin gh-pages && rm -rf .git)"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
