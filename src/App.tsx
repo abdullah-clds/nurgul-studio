@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Moon,
   Search,
@@ -6,7 +6,6 @@ import {
   Sparkles,
   Star,
   Sun,
-  X,
   Zap,
   Lock,
   ChevronRight,
@@ -14,6 +13,7 @@ import {
 import { CATEGORIES, TOOLS, ToolCategory, ToolDefinition } from './types/tools';
 import { ToolIcon } from './components/common/IconMap';
 import { ToolRouter } from './components/ToolRouter';
+import { SpotlightModal } from './components/common/SpotlightModal';
 
 const CATEGORY_STYLES: Record<
   ToolCategory,
@@ -57,7 +57,7 @@ export default function App() {
     return TOOLS.some((t) => t.id === hash) ? hash : null;
   });
   const [selectedCat, setSelectedCat] = useState<ToolCategory | 'all' | 'favorites'>('all');
-  const [query, setQuery] = useState('');
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [dark, setDark] = useState<boolean>(() => {
     const saved = localStorage.getItem('nurgul-studio-theme');
     if (saved) return saved === 'dark';
@@ -71,8 +71,6 @@ export default function App() {
       return [];
     }
   });
-
-  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -96,9 +94,7 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setActiveToolId(null);
-        window.location.hash = '';
-        setTimeout(() => searchRef.current?.focus(), 50);
+        setSpotlightOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -129,20 +125,14 @@ export default function App() {
   );
 
   const filteredTools = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase('tr-TR');
     return TOOLS.filter((t) => {
       if (selectedCat === 'favorites' && !favorites.includes(t.id)) return false;
       if (selectedCat !== 'all' && selectedCat !== 'favorites' && t.category !== selectedCat) {
         return false;
       }
-      if (!q) return true;
-      return (
-        t.title.toLocaleLowerCase('tr-TR').includes(q) ||
-        t.description.toLocaleLowerCase('tr-TR').includes(q) ||
-        t.keywords.some((k) => k.toLocaleLowerCase('tr-TR').includes(q))
-      );
+      return true;
     });
-  }, [query, selectedCat, favorites]);
+  }, [selectedCat, favorites]);
 
   const renderToolCard = (tool: ToolDefinition) => {
     const style = CATEGORY_STYLES[tool.category];
@@ -226,33 +216,19 @@ export default function App() {
             </div>
           </button>
 
-          {/* Spotlight Glass Search */}
-          <div className="relative hidden flex-1 max-w-md md:block">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={searchRef}
-              type="text"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                if (activeToolId) goHome();
-              }}
-              placeholder="Spotlight Arama... (birleştir, imza, vesikalık, ocr)"
-              className="w-full rounded-full border border-white/70 bg-white/55 py-2 pr-14 pl-10 text-sm text-slate-900 placeholder:text-slate-400 shadow-inner backdrop-blur-xl transition focus:border-indigo-400/70 focus:bg-white/85 focus:outline-none dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:focus:border-indigo-400/50 dark:focus:bg-white/[0.11]"
-            />
-            {query ? (
-              <button
-                onClick={() => setQuery('')}
-                className="absolute top-1/2 right-3.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600 dark:hover:bg-white/10"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            ) : (
-              <kbd className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 rounded-full border border-slate-300/80 bg-white/70 px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-white/10 dark:bg-white/10 dark:text-slate-300">
-                ⌘K
-              </kbd>
-            )}
-          </div>
+          {/* Apple Spotlight Trigger */}
+          <button
+            onClick={() => setSpotlightOpen(true)}
+            className="apple-spotlight-trigger hidden flex-1 max-w-md items-center justify-between gap-3 rounded-full px-4 py-2 text-left md:flex"
+          >
+            <span className="flex items-center gap-2.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+              <Search className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+              Spotlight Arama...
+            </span>
+            <kbd className="rounded-md border border-slate-900/10 bg-white/75 px-2 py-0.5 text-[11px] font-semibold text-slate-600 shadow-2xs dark:border-white/15 dark:bg-white/10 dark:text-slate-300">
+              ⌘K
+            </kbd>
+          </button>
 
           <div className="flex items-center gap-2.5">
             <span className="apple-pill-bar hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 lg:inline-flex">
@@ -323,17 +299,19 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Mobile Spotlight Search */}
-              <div className="relative mt-6 md:hidden">
-                <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Araç ara... (birleştir, imza, vesikalık, ocr)"
-                  className="w-full rounded-full border border-white/70 bg-white/65 py-2.5 pr-4 pl-10 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/10 dark:text-white"
-                />
-              </div>
+              {/* Mobile Spotlight Trigger */}
+              <button
+                onClick={() => setSpotlightOpen(true)}
+                className="apple-spotlight-trigger mt-6 flex w-full items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left md:hidden"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+                  <Search className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                  Spotlight Arama... (imza, vesikalık, ocr)
+                </span>
+                <kbd className="rounded-md border border-slate-900/10 bg-white/75 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/15 dark:bg-white/10 dark:text-slate-300">
+                  ⌘K
+                </kbd>
+              </button>
             </div>
 
             {/* macOS Frosted Segmented Category Bar */}
@@ -369,14 +347,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Tool Cards Grid (Grouped by section when viewing All with no search) */}
-            {filteredTools.length === 0 ? (
-              <div className="apple-glass rounded-[28px] p-12 text-center">
-                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                  &ldquo;{query}&rdquo; ile eşleşen araç bulunamadı.
-                </p>
-              </div>
-            ) : selectedCat === 'all' && !query.trim() ? (
+            {/* Tool Cards Grid (Grouped by section when viewing All) */}
+            {selectedCat === 'all' ? (
               <div className="space-y-10">
                 {CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
                   const catTools = TOOLS.filter((t) => t.category === cat.id);
@@ -434,6 +406,13 @@ export default function App() {
           <p>Tüm dosyalar yalnızca kendi cihazının belleğinde işlenir.</p>
         </div>
       </footer>
+      {/* Apple Spotlight Floating Command Modal */}
+      <SpotlightModal
+        open={spotlightOpen}
+        onClose={() => setSpotlightOpen(false)}
+        onSelectTool={openTool}
+        favorites={favorites}
+      />
     </div>
   );
 }
