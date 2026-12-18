@@ -6,15 +6,15 @@ interface CinematicIntroProps {
 }
 
 /**
- * Slow, elite luxury-cinema entrance intro in Obsidian, Pearl & Champagne Gold.
+ * Slow, elite entrance intro aligned with Nurgül Studio's Apple Liquid Glass typography.
  */
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
   const [phase, setPhase] = useState<'enter' | 'welcome' | 'exit'>('enter');
 
   useEffect(() => {
-    const tWelcome = window.setTimeout(() => setPhase('welcome'), 1250);
-    const tExit = window.setTimeout(() => setPhase('exit'), 4100);
-    const tDone = window.setTimeout(() => onComplete(), 5250);
+    const tWelcome = window.setTimeout(() => setPhase('welcome'), 1200);
+    const tExit = window.setTimeout(() => setPhase('exit'), 4000);
+    const tDone = window.setTimeout(() => onComplete(), 5150);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
@@ -62,7 +62,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
       {/* Center Stage */}
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
         {/* Emblem emerging slowly from soft focus */}
-        <div className="elite-emblem-reveal mb-8">
+        <div className="elite-emblem-reveal mb-7">
           <div className="rounded-[22px] p-[1px] bg-gradient-to-b from-amber-100/40 via-white/15 to-transparent shadow-[0_24px_80px_rgba(232,213,183,0.18)]">
             <div className="rounded-[21px] bg-[#0c0e14]/90 p-3 backdrop-blur-xl">
               <NurgulLogo size={58} />
@@ -70,47 +70,47 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
           </div>
         </div>
 
-        {/* Micro Overline */}
-        <p className="elite-overline mb-3 text-[10px] font-semibold tracking-[0.48em] text-amber-200/70 uppercase sm:text-[11px]">
-          KİŞİSEL STÜDYO DENEYİMİ
+        {/* Clean Overline matching site Inter style */}
+        <p className="elite-overline mb-2.5 text-xs font-medium tracking-[0.18em] text-amber-200/75 uppercase">
+          Kişisel Stüdyo
         </p>
 
-        {/* Main Platinum-Champagne Brand Title */}
-        <h1 className="elite-title font-display bg-gradient-to-b from-white via-stone-100 to-amber-200/85 bg-clip-text text-3xl font-bold tracking-[0.22em] text-transparent uppercase sm:text-5xl md:text-[54px]">
-          NURGÜL STUDIO
+        {/* Main Brand Title matching site Plus Jakarta Sans tight Apple tracking */}
+        <h1 className="elite-title font-display bg-gradient-to-b from-white via-stone-100 to-amber-200/90 bg-clip-text text-4xl font-extrabold tracking-[-0.035em] text-transparent sm:text-6xl">
+          Nurgül Studio
         </h1>
 
         {/* Slow Expanding Champagne Hairline */}
         <div
-          className={`mt-7 h-px bg-gradient-to-r from-transparent via-amber-200/55 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            phase === 'enter' ? 'w-0 opacity-0' : 'w-48 opacity-100 sm:w-64'
+          className={`mt-6 h-px bg-gradient-to-r from-transparent via-amber-200/50 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === 'enter' ? 'w-0 opacity-0' : 'w-44 opacity-100 sm:w-56'
           }`}
         />
 
-        {/* Refined Welcome Line */}
+        {/* Refined Welcome Line in exact site display voice */}
         <p
-          className={`mt-6 font-display text-sm font-medium tracking-[0.18em] text-stone-300/90 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-lg ${
+          className={`mt-5 font-display text-base font-semibold tracking-[-0.02em] text-stone-200/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-xl ${
             phase === 'enter'
               ? 'translate-y-3 opacity-0 blur-[3px]'
               : 'translate-y-0 opacity-100 blur-0'
           }`}
         >
-          Nurgül Studio&apos;ya Hoş Geldiniz
+          Nurgül Studio&apos;ya hoş geldiniz
         </p>
 
         <p
-          className={`mt-3 text-[11px] font-normal tracking-[0.26em] text-stone-500 uppercase transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`mt-2.5 text-xs font-medium tracking-[0.06em] text-stone-400 transition-all duration-[1400ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === 'enter' ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          PDF &bull; Görsel &bull; Ofis
+          PDF &bull; Görsel &bull; Ofis Araçları
         </p>
       </div>
 
       {/* Minimal Whisper Skip Control */}
       <button
         onClick={handleSkip}
-        className="absolute right-6 bottom-[10vh] z-20 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] text-stone-400 uppercase backdrop-blur-md transition hover:border-white/25 hover:bg-white/10 hover:text-stone-100"
+        className="absolute right-6 bottom-[10vh] z-20 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-stone-400 backdrop-blur-md transition hover:border-white/25 hover:bg-white/10 hover:text-stone-100"
       >
         Geç
       </button>

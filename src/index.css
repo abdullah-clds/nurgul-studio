@@ -443,37 +443,35 @@
 @keyframes eliteOverlineReveal {
   0% {
     opacity: 0;
-    letter-spacing: 0.65em;
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
-    letter-spacing: 0.48em;
+    transform: translateY(0);
   }
 }
 
 .elite-overline {
   opacity: 0;
-  animation: eliteOverlineReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+  animation: eliteOverlineReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
 }
 
 @keyframes eliteTitleReveal {
   0% {
     opacity: 0;
-    transform: translateY(12px);
-    letter-spacing: 0.36em;
+    transform: translateY(14px) scale(0.97);
     filter: blur(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-    letter-spacing: 0.22em;
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
 
 .elite-title {
   opacity: 0;
-  animation: eliteTitleReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+  animation: eliteTitleReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
 }
 
 /* Native iOS Liquid Glass Floating Mobile Bottom Dock */
