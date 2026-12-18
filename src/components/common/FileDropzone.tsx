@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Upload, ShieldCheck } from 'lucide-react';
+import { Upload, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 interface FileDropzoneProps {
   accept?: string;
@@ -20,10 +20,13 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [justDropped, setJustDropped] = useState(false);
 
   const handleFiles = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     const arr = Array.from(fileList);
+    setJustDropped(true);
+    setTimeout(() => setJustDropped(false), 1200);
     onFiles(multiple ? arr : [arr[0]]);
   };
 
@@ -40,10 +43,12 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         setIsDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`group relative cursor-pointer rounded-[22px] border border-dashed transition-all duration-300 ${
+      className={`group relative cursor-pointer overflow-hidden rounded-[22px] border border-dashed transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isDragging
-          ? 'scale-[1.01] border-indigo-500 bg-indigo-500/10 shadow-lg shadow-indigo-500/15'
-          : 'border-slate-300/90 bg-white/45 hover:border-indigo-400 hover:bg-white/75 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-indigo-400/60 dark:hover:bg-white/[0.06]'
+          ? 'scale-[1.018] border-indigo-500 bg-indigo-500/12 shadow-xl shadow-indigo-500/20'
+          : justDropped
+          ? 'scale-[0.99] border-emerald-400 bg-emerald-500/10 shadow-lg shadow-emerald-500/15'
+          : 'border-slate-300/90 bg-white/45 hover:scale-[1.005] hover:border-indigo-400 hover:bg-white/75 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-indigo-400/60 dark:hover:bg-white/[0.06]'
       } ${compact ? 'p-5' : 'p-10 sm:p-12'} text-center backdrop-blur-md`}
     >
       <input
@@ -60,13 +65,19 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 
       <div className="flex flex-col items-center justify-center gap-3">
         <div
-          className={`apple-squircle flex items-center justify-center rounded-[18px] transition-transform duration-300 group-hover:scale-105 ${
-            isDragging
-              ? 'bg-gradient-to-br from-indigo-500 to-blue-600 text-white'
+          className={`apple-squircle flex items-center justify-center rounded-[18px] transition-all duration-300 group-hover:scale-108 ${
+            justDropped
+              ? 'scale-110 bg-gradient-to-br from-emerald-400 to-teal-600 text-white'
+              : isDragging
+              ? 'scale-110 bg-gradient-to-br from-indigo-500 to-blue-600 text-white'
               : 'bg-gradient-to-br from-slate-900 to-slate-700 text-white dark:from-indigo-500 dark:to-violet-600'
           } ${compact ? 'h-11 w-11' : 'h-14 w-14'}`}
         >
-          <Upload className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
+          {justDropped ? (
+            <CheckCircle2 className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
+          ) : (
+            <Upload className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
+          )}
         </div>
 
         <div>

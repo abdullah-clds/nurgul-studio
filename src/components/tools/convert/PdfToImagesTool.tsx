@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, FileArchive, FileImage, Loader2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   downloadAsZip,
   downloadBlob,
@@ -130,6 +131,10 @@ export const PdfToImagesTool: React.FC = () => {
             </button>
           )}
         </div>
+      )}
+
+      {busy && (
+        <HorseProgress progress={progress} label="PDF sayfaları görsellere dönüştürülüyor..." />
       )}
 
       {pages.length > 0 && (

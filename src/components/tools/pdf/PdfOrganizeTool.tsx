@@ -11,6 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   downloadUint8Array,
   readFileAsArrayBuffer,
@@ -144,12 +145,7 @@ export const PdfOrganizeTool: React.FC = () => {
         </div>
       )}
 
-      {loading && (
-        <div className="flex items-center justify-center gap-2 py-12 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
-          Sayfalar önizleniyor...
-        </div>
-      )}
+      {loading && <HorseProgress label="PDF sayfaları önizleniyor..." />}
 
       {pages.length > 0 && !loading && (
         <>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Gauge, Loader2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import { downloadBlob, formatBytes, stripExtension } from '../../../utils/fileHelpers';
 
 const PRESETS_KB = [50, 100, 200, 500, 1024];
@@ -178,6 +179,10 @@ export const ImageTargetCompressTool: React.FC = () => {
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}
             {busy ? 'Hesaplanıyor...' : `${targetKb} KB Altına Sıkıştır`}
           </button>
+
+          {busy && (
+            <HorseProgress label={`Görsel ${targetKb} KB altına sıkıştırılıyor...`} />
+          )}
 
           {result && (
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/30">

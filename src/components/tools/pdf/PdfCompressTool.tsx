@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { Download, Loader2, Minimize2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   downloadUint8Array,
   formatBytes,
@@ -203,20 +204,7 @@ export const PdfCompressTool: React.FC = () => {
             </div>
           )}
 
-          {busy && (
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-                <span>Sıkıştırılıyor...</span>
-                <span>%{progress}</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div
-                  className="h-full rounded-full bg-indigo-600 transition-all duration-200"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-            </div>
-          )}
+          {busy && <HorseProgress progress={progress} label="PDF sıkıştırılıyor..." />}
 
           <div className="flex flex-wrap items-center gap-3">
             <button

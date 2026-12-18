@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import PptxGenJS from 'pptxgenjs';
 import { Download, Loader2, Presentation } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   formatBytes,
   readFileAsArrayBuffer,
@@ -73,17 +74,7 @@ export const PdfToPptxTool: React.FC = () => {
 
       {file && (
         <div className="space-y-4">
-          {busy && (
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs text-slate-500">
-                <span>Slaytlar oluşturuluyor...</span>
-                <span>%{progress}</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div className="h-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
-              </div>
-            </div>
-          )}
+          {busy && <HorseProgress progress={progress} label="PowerPoint slaytları hazırlanıyor..." />}
 
           <button
             onClick={handleConvert}

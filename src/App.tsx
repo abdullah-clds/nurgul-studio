@@ -25,6 +25,7 @@ import { ToolRouter } from './components/ToolRouter';
 import { SpotlightModal } from './components/common/SpotlightModal';
 import { NurgulLogo } from './components/common/NurgulLogo';
 import { ScrollReveal } from './components/common/ScrollReveal';
+import { HorseDownloadToast } from './components/common/HorseDownloadToast';
 
 const CATEGORY_STYLES: Record<
   ToolCategory,
@@ -82,6 +83,7 @@ export default function App() {
   });
   const [selectedCat, setSelectedCat] = useState<ViewFilter>('all');
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [exitingView, setExitingView] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
@@ -156,15 +158,25 @@ export default function App() {
   }, []);
 
   const openTool = (id: string) => {
-    setActiveToolId(id);
-    window.location.hash = id;
-    setRecentIds((prev) => [id, ...prev.filter((x) => x !== id)].slice(0, 6));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setExitingView(true);
+    window.setTimeout(() => {
+      setActiveToolId(id);
+      window.location.hash = id;
+      setRecentIds((prev) => [id, ...prev.filter((x) => x !== id)].slice(0, 6));
+      setExitingView(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 170);
   };
 
   const goHome = () => {
-    setActiveToolId(null);
-    window.location.hash = '';
+    if (!activeToolId) return;
+    setExitingView(true);
+    window.setTimeout(() => {
+      setActiveToolId(null);
+      window.location.hash = '';
+      setExitingView(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 170);
   };
 
   const selectCategory = (cat: ViewFilter) => {
@@ -517,7 +529,7 @@ export default function App() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="min-w-0 flex-1">
+        <main className={`min-w-0 flex-1 ${exitingView ? 'animate-zoom-out' : ''}`}>
           {activeTool ? (
             <ToolRouter tool={activeTool} onBack={goHome} />
           ) : (
@@ -771,6 +783,9 @@ export default function App() {
         onSelectTool={openTool}
         favorites={favorites}
       />
+
+      {/* Global Galloping Horse Download Progress Toast */}
+      <HorseDownloadToast />
     </div>
   );
 }

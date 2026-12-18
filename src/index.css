@@ -214,19 +214,199 @@
   animation: floatSlow 14s ease-in-out infinite;
 }
 
+/* =========================================================
+   CINEMATIC ZOOM, 3D NOTEBOOK PAGE-TURN & HORSE ANIMATIONS
+   ========================================================= */
+
 @keyframes viewEnter {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
+    transform: scale(0.93) translateY(14px);
+    filter: blur(5px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1) translateY(0);
+    filter: blur(0);
   }
 }
 
 .animate-view-enter {
-  animation: viewEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: viewEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-zoom-in {
+  animation: zoomIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes zoomOutExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(6px);
+  }
+}
+
+.animate-zoom-out {
+  animation: zoomOutExit 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* 3D Notebook Page-Turn Opening for Tool Workspaces */
+.notebook-stage {
+  perspective: 1600px;
+}
+
+@keyframes notebookUnfold {
+  0% {
+    opacity: 0;
+    transform: rotateY(-14deg) scale(0.91) translateX(-18px);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: rotateY(1.2deg) scale(1.005) translateX(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1) translateX(0);
+    filter: blur(0);
+  }
+}
+
+.animate-notebook-open {
+  transform-origin: left center;
+  animation: notebookUnfold 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Specular page-turn light sweep across freshly opened tool card */
+@keyframes pageSheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.notebook-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: pageSheenSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.dark .notebook-sheen::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+/* Galloping Horse SVG Motion */
+@keyframes horseGallopBob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-4.5px) rotate(3deg); }
+}
+
+@keyframes horseLegFront {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes horseLegBack {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes horseTailWave {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes horseDustFade {
+  0% { opacity: 0.85; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-12px, -4px) scale(0.3); }
+}
+
+@keyframes horseIndeterminate {
+  0% { left: -12%; }
+  100% { left: 102%; }
+}
+
+@keyframes trackShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.horse-gallop-body {
+  animation: horseGallopBob 0.36s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.horse-leg-front {
+  transform-origin: 50px 30px;
+  animation: horseLegFront 0.36s ease-in-out infinite;
+}
+
+.horse-leg-back {
+  transform-origin: 24px 30px;
+  animation: horseLegBack 0.36s ease-in-out infinite;
+}
+
+.horse-tail {
+  transform-origin: 17px 22px;
+  animation: horseTailWave 0.36s ease-in-out infinite;
+}
+
+.horse-dust {
+  animation: horseDustFade 0.45s ease-out infinite;
+}
+
+.horse-dust-2 {
+  animation: horseDustFade 0.45s ease-out 0.2s infinite;
+}
+
+.horse-indeterminate-run {
+  animation: horseIndeterminate 2.2s linear infinite;
+}
+
+.horse-track-shimmer {
+  animation: trackShimmer 1.6s ease-in-out infinite;
 }
 
 /* Smooth Sidebar Navigation Item */

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Document, HeadingLevel, Packer, PageBreak, Paragraph, TextRun } from 'docx';
 import { Copy, Download, FileText, Loader2 } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   downloadBlob,
   downloadText,
@@ -79,12 +80,7 @@ export const PdfToWordTool: React.FC = () => {
         subtitle="PDF içeriğini düzenlenebilir Microsoft Word (.docx) veya TXT olarak indirin"
       />
 
-      {busy && (
-        <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
-          PDF metinleri çıkarılıyor...
-        </div>
-      )}
+      {busy && <HorseProgress label="PDF metinleri Word için çıkarılıyor..." />}
 
       {pages.length > 0 && !busy && (
         <div className="space-y-4">

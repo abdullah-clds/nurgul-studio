@@ -3,6 +3,7 @@ import { createWorker } from 'tesseract.js';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import { Copy, Download, FileText, Loader2, ScanText } from 'lucide-react';
 import { FileDropzone } from '../../common/FileDropzone';
+import { HorseProgress } from '../../common/HorseProgress';
 import {
   downloadBlob,
   downloadText,
@@ -137,17 +138,7 @@ export const OcrTool: React.FC = () => {
         </div>
       )}
 
-      {busy && (
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-            <span>{statusText}</span>
-            <span>%{progress}</span>
-          </div>
-          <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div className="h-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
-      )}
+      {busy && <HorseProgress progress={progress} label={statusText || 'OCR metin okunuyor...'} />}
 
       {resultText && (
         <div className="space-y-3">
