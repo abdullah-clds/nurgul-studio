@@ -1,0 +1,16 @@
+{
+  "name": "Nurgül Studio",
+  "short_name": "Nurgül Studio",
+  "description": "Nurgül için özel hazırlanan %100 tarayıcı tabanlı PDF ve Ofis Stüdyosu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
